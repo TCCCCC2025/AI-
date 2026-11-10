@@ -1,6 +1,7 @@
 import { policyGroups, type PolicyWithBrief } from "../policy-data";
 
 export function PolicyCard({ policy }: { policy: PolicyWithBrief }) {
+  const showSource = Boolean(policy.href) && !["已截止", "已废止", "被替代"].includes(policy.validity);
   const related = policy.relatedPolicies
     .map((relation) => {
       const group = policyGroups.find((item) => item.policies.some((candidate) => candidate.id === relation.policyId));
@@ -11,7 +12,7 @@ export function PolicyCard({ policy }: { policy: PolicyWithBrief }) {
 
   return <article className="policy-card" id={policy.id}>
     <div className="policy-card-head">
-      <div><h2>{policy.href ? <a href={policy.href}>{policy.title} <span>↗</span></a> : policy.title}</h2><p>{policy.issuer} · {policy.date} · {policy.themes}</p></div>
+      <div><h2>{showSource ? <a href={policy.href}>{policy.title} <span>↗</span></a> : policy.title}</h2><p>{policy.issuer} · {policy.date} · {policy.themes}</p></div>
       <span className={`status ${policy.status === "持续适用" ? "active" : policy.status === "滚动核验" ? "rolling" : "review"}`}>{policy.status}</span>
     </div>
     <div className="judgement-strip">

@@ -2,22 +2,28 @@ import { datasetMetrics, datasetPolicies, datasetRelatedPolicies, datasetSubsidi
 import type { SubsidyPolicy } from "../subsidy-data";
 import { SiteNav } from "../components/SiteNav";
 
+function canDisplaySource(status: string) {
+  return !/(closed|截止|移出|失效|废止|被替代|替代)/i.test(status);
+}
+
 function DatasetCard({ policy }: { policy: DatasetPolicy }) {
   const statusClass = policy.status === "持续适用" ? "active" : policy.status === "滚动核验" ? "rolling" : "review";
+  const showSource = canDisplaySource(policy.status);
   return <article className="dataset-card" id={policy.id}>
     <div className="dataset-card-head">
-      <div><span className="dataset-level">{policy.level} · {policy.category}</span><h2><a href={policy.sourceUrl}>{policy.title} <span>↗</span></a></h2><p>{policy.issuer} · {policy.date}</p></div>
+      <div><span className="dataset-level">{policy.level} · {policy.category}</span><h2>{showSource ? <a href={policy.sourceUrl}>{policy.title} <span>↗</span></a> : policy.title}</h2><p>{policy.issuer} · {policy.date}</p></div>
       <span className={`status ${statusClass}`}>{policy.status}</span>
     </div>
     <div className="dataset-tags">{policy.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-    <div className="dataset-facts"><section><h3>政策概要</h3><p>{policy.summary}</p></section><section><h3>支持方向</h3><p>{policy.supportDirection}</p></section><section><h3>申报/入口条件</h3><p>{policy.eligibility}</p>{policy.entry && <a className="dataset-card-entry" href={policy.entry.href}>{policy.entry.label} ↗</a>}</section><section><h3>企业机会</h3><p>{policy.businessImpact}</p></section><section><h3>合规边界</h3><p>{policy.complianceImpact}</p></section><section><h3>行动提示</h3><p>{policy.action}</p></section></div>
+    <div className="dataset-facts"><section><h3>政策概要</h3><p>{policy.summary}</p></section><section><h3>支持方向</h3><p>{policy.supportDirection}</p></section><section><h3>申报/入口条件</h3><p>{policy.eligibility}</p>{showSource && policy.entry && <a className="dataset-card-entry" href={policy.entry.href}>{policy.entry.label} ↗</a>}</section><section><h3>企业机会</h3><p>{policy.businessImpact}</p></section><section><h3>合规边界</h3><p>{policy.complianceImpact}</p></section><section><h3>行动提示</h3><p>{policy.action}</p></section></div>
   </article>;
 }
 
 function RelatedPolicyRow({ policy }: { policy: DatasetRelatedPolicy }) {
+  const showSource = canDisplaySource(policy.status);
   return <article className="dataset-related-card">
     <div className="dataset-related-head"><span className="dataset-level">{policy.level} · {policy.relation}</span><span className={`status ${policy.status === "持续适用" ? "active" : policy.status === "滚动核验" ? "rolling" : "review"}`}>{policy.status}</span></div>
-    <h3><a href={policy.sourceUrl}>{policy.title} <span>↗</span></a></h3>
+    <h3>{showSource ? <a href={policy.sourceUrl}>{policy.title} <span>↗</span></a> : policy.title}</h3>
     <p>{policy.issuer} · {policy.date}</p>
   </article>;
 }
@@ -26,12 +32,13 @@ function DatasetSubsidyCard({ subsidy }: { subsidy: SubsidyPolicy }) {
   const statusLabel = subsidy.status === "current" ? "当前可申报" : subsidy.status === "effective_waiting_round" ? "政策有效·待批次" : subsidy.status === "closed" ? "本轮已截止" : "线索待核";
   const statusClass = subsidy.status === "current" ? "active" : subsidy.status === "closed" ? "review" : subsidy.status === "lead_pending" ? "pending" : "rolling";
   const entry = subsidy.applicationUrl ?? subsidy.applicationEntry;
+  const showSource = canDisplaySource(subsidy.status);
   return <article className="dataset-subsidy-card">
     <div className="dataset-related-head"><span className="dataset-level">{subsidy.region} · {subsidy.mechanism}</span><span className={`status ${statusClass}`}>{statusLabel}</span></div>
     <h3>{subsidy.title}</h3>
     <div className="dataset-subsidy-facts"><div><span>支持方向</span><strong>{subsidy.supportDirections.join("、")}</strong></div><div><span>支持金额</span><strong>{subsidy.amount}</strong></div><div><span>申报窗口</span><strong>{subsidy.applicationWindow}</strong></div></div>
     <p>{subsidy.summary}</p>
-    <div className="dataset-subsidy-links">{subsidy.sources.slice(0, 2).map((source) => <a key={source.url} href={source.url}>政策依据：{source.title} ↗</a>)}{entry && <a href={entry}>申报入口 ↗</a>}</div>
+    {showSource && <div className="dataset-subsidy-links">{subsidy.sources.slice(0, 2).map((source) => <a key={source.url} href={source.url}>政策依据：{source.title} ↗</a>)}{entry && <a href={entry}>申报入口 ↗</a>}</div>}
   </article>;
 }
 
