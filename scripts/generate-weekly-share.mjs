@@ -27,7 +27,10 @@ function lastDate(value) {
 }
 
 function deadlineSortValue(policy) {
-  const end = lastDate(policy.applicationWindow);
+  const window = String(policy.applicationWindow);
+  const dates = [...window.matchAll(/\d{4}-\d{2}-\d{2}/g)];
+  if (dates.length < 2 && /常态化申领|持续开放|额度发完即止/.test(window)) return Number.POSITIVE_INFINITY;
+  const end = lastDate(window);
   return end ? Date.parse(end + "T23:59:59Z") : Number.POSITIVE_INFINITY;
 }
 
@@ -57,7 +60,7 @@ function formatApplicationWindow(policy) {
 
 function formatCurrentWindows(policies) {
   const current = policies
-    .filter((policy) => policy.status === "current")
+    .filter((policy) => policy.status === "current" && ["北京市级", "北京经开区"].includes(policy.region))
     .sort((a, b) => deadlineSortValue(a) - deadlineSortValue(b));
 
   if (!current.length) return "本周暂无已核验的有效申报窗口";
@@ -65,34 +68,29 @@ function formatCurrentWindows(policies) {
   return current.flatMap((policy) => {
     const source = officialSource(policy);
     const blocks = [formatApplicationWindow(policy), plainUrlBlock("政策原文", source?.url ?? "待核")];
-    if (policy.applicationUrl) blocks.push(plainUrlBlock("申报入口", policy.applicationUrl));
+    if (policy.applicationUrl && !policy.applicationEntry) blocks.push(plainUrlBlock("申报入口", policy.applicationUrl));
     if (policy.applicationEntry) blocks.push("申报入口：\n" + policy.applicationEntry);
     return blocks;
   }).join("\n\n");
 }
 
-function formatPolicyChanges(current, previous) {
-  if (current.length) {
-    return current.map((change) => [
-      change.changeType + " " + change.title + "：" + change.detail,
-      plainUrlBlock("政策原文", change.href ?? "待核"),
-    ].join("\n")).join("\n\n");
-  }
-
-  const prior = previous.slice(0, 5);
-  if (!prior.length) return "本周期未发现经官方核验的重大新增政策。";
+function formatPolicyChanges(current, previous, periods) {
+  const render = (items) => items.map((change) => [
+    change.changeType + " " + change.title + "：" + change.detail,
+    plainUrlBlock("政策原文", change.href ?? "待核"),
+  ].join("\n")).join("\n\n");
 
   return [
-    "本周期未发现经官方核验的重大新增政策。以下为上周已核验、仍需继续跟踪的事项：",
-    prior.map((change) => [
-      change.changeType + " " + change.title + "：" + change.detail,
-      plainUrlBlock("政策原文", change.href ?? "待核"),
-    ].join("\n")).join("\n\n"),
+    "本周（" + periods.current + "）北京已核验事项：",
+    current.length ? render(current) : "本周无已核验重大变化。",
+    "上周（" + periods.previous + "）北京已核验事项：",
+    previous.length ? render(previous.slice(0, 5)) : "上周无已核验重大变化。",
   ].join("\n\n");
 }
 
 function formatStatusReminders(policies, cutoffDate) {
-  const closed = recentClosedPolicies(policies, cutoffDate);
+  const closed = recentClosedPolicies(policies, cutoffDate)
+    .filter((policy) => ["北京市级", "北京经开区"].includes(policy.region));
   if (!closed.length) return "";
 
   return [
@@ -118,7 +116,7 @@ function formatRegionalObservations(regional, periods) {
   ].join("\n\n");
 }
 
-export function formatWeeklyShare({ cutoff = siteCutoff, periods = weeklyPeriods, weekly = weeklyChanges, previous = previousWeeklyChanges, regional = priorityRegionWeeklyChanges, subsidies = subsidyPolicies } = {}) {
+export function formatWeeklyShare({ cutoff = siteCutoff, periods = weeklyPeriods, weekly = weeklyChanges, previous = previousWeeklyChanges, regional = priorityRegionWeeklyChanges, subsidies = subsidyPolicies, includeRegional = false } = {}) {
   const sections = [
     "【北京 AI 政策情报周更新｜" + formatChineseDate(cutoff.date) + "】",
     weekly.length
@@ -127,13 +125,13 @@ export function formatWeeklyShare({ cutoff = siteCutoff, periods = weeklyPeriods
     "本周申报窗口：",
     formatCurrentWindows(subsidies),
     "政策更新：",
-    formatPolicyChanges(weekly, previous),
+    formatPolicyChanges(weekly, previous, periods),
   ];
 
   const status = formatStatusReminders(subsidies, cutoff.date);
   if (status) sections.push(status);
 
-  const regionalText = formatRegionalObservations(regional, periods);
+  const regionalText = includeRegional ? formatRegionalObservations(regional, periods) : "";
   if (regionalText) sections.push(regionalText);
 
   sections.push("完整政策、申报入口和核验依据：", PUBLIC_SITE_URL);

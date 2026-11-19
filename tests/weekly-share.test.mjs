@@ -14,10 +14,14 @@ test("generates a WeChat-copyable summary with plain URLs", () => {
     subsidies: subsidyPolicies,
   });
 
-  assert.match(output, /【北京 AI 政策情报周更新｜2026年11月9日】/);
-  assert.match(output, /本周（2026-11-02—2026-11-08）北京范围内有新的官方核验政策变化/);
+  assert.match(output, /【北京 AI 政策情报周更新｜2026年11月19日】/);
+  assert.match(output, /本周（2026-11-16—2026-11-19）北京范围内有新的官方核验政策变化/);
+  assert.match(output, /本周（2026-11-16—2026-11-19）北京已核验事项/);
+  assert.match(output, /上周（2026-11-09—2026-11-15）北京已核验事项/);
   assert.match(output, /https:\/\/jxj\.beijing\.gov\.cn\/zwgk\/2024zcwj\/202607\/t20260730_4801241\.html/);
   assert.match(output, /申报入口：\nhttps:\/\/zhengce\.beijing\.gov\.cn/);
+  assert.match(output, /bjzjwkjc@zjw\.beijing\.gov\.cn/);
+  assert.doesNotMatch(output, /海珠区|江苏省2026年模型券|上海市征集/);
   assert.doesNotMatch(output, /\]\(/);
   assert.doesNotMatch(output, /`/);
   for (const line of output.split("\n")) {
@@ -36,4 +40,6 @@ test("includes the current-week verified change", () => {
   });
 
   assert.ok(output.includes("AI4Chip人工智能赋能集成电路项目"));
+  assert.ok(output.includes("人工智能的数理基础"));
+  assert.ok(output.includes("北京市智慧城市场景创新需求清单（第六批）揭榜"));
 });

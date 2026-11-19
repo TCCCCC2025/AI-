@@ -19,8 +19,8 @@ test("renders the Beijing AI policy intelligence homepage", async () => {
   const html = await response.text();
 
   assert.match(html, /<title>北京 AI 政策情报/);
-  assert.match(html, /2026-11-09/);
-  assert.match(html, /第\s*(?:<!-- -->)?46(?:<!-- -->)?\s*周/);
+  assert.match(html, /2026-11-19/);
+  assert.match(html, /第\s*(?:<!-- -->)?47(?:<!-- -->)?\s*周/);
   assert.match(html, /经官方核验/);
   assert.match(html, /申报窗口雷达/);
   assert.match(html, /政策全景/);
@@ -40,8 +40,8 @@ test("renders the overview, weekly, and policy-category routes", async () => {
   assert.match(homeHtml, /本周最新/);
   assert.match(weeklyHtml, /本周最新政策/);
   assert.match(weeklyHtml, /截止/);
-  assert.match(weeklyHtml, /2026年第二批重点应用场景储备项目/);
-  assert.match(nationalHtml, /国家部委（25 项）/);
+  assert.match(weeklyHtml, /人工智能的数理基础/);
+  assert.match(nationalHtml, /国家部委（29 项）/);
   assert.match(nationalHtml, /企业机会/);
   assert.doesNotMatch(nationalHtml, /北京市级（14 项）/);
   assert.match(beijingHtml, /合规与业务影响/);
@@ -104,7 +104,7 @@ test("renders subsidy entry routes and keeps intelligence in policy analysis", a
 
   assert.match(subsidiesHtml, /补贴申报雷达/);
   assert.match(subsidiesHtml, /有效申报入口/);
-  assert.match(subsidiesHtml, /打开申报入口/);
+  assert.match(subsidiesHtml, /查看官方申报说明\/入口/);
   assert.match(subsidiesHtml, /服务合同实际发生额最高 25%/);
   assert.doesNotMatch(subsidiesHtml, /政策依据链/);
   assert.doesNotMatch(subsidiesHtml, /趋势与预警/);
@@ -130,20 +130,20 @@ test("weekly page includes the previous week section", async () => {
   const html = await (await render("/weekly")).text();
   assert.match(html, /本周最新政策/);
   assert.match(html, /上周政策/);
-  assert.match(html, /北京市2026年第二批重点应用场景储备项目/);
+  assert.match(html, /北京市具身智能机器人产业高质量发展行动方案/);
 });
 
 test("weekly page follows the current site cutoff and verified source note", async () => {
   const html = await (await render("/weekly")).text();
-  assert.match(html, /2026-11-02—2026-11-08/);
-  assert.match(html, /截至\s*(?:<!-- -->)?2026-11-09/);
+  assert.match(html, /2026-11-16—2026-11-19/);
+  assert.match(html, /截至\s*(?:<!-- -->)?2026-11-19/);
   assert.match(html, /仅展示北京/);
-  assert.match(html, /征集智能机器人创新产品/);
+  assert.match(html, /人工智能的数理基础/);
 });
 
 test("weekly current section only displays Beijing policy changes", async () => {
   const html = await (await render("/weekly")).text();
-  assert.match(html, /征集智能机器人创新产品/);
+  assert.match(html, /北京市科委、中关村管委会关于转发推荐国家重点研发计划/);
   assert.doesNotMatch(html, /上海市第一批算力生态合作伙伴名单公示/);
   assert.doesNotMatch(html, /南京市人工智能服务商、智能体开发商征集/);
   assert.doesNotMatch(html, /广州政务人工智能与城市可信数据空间建设答复/);

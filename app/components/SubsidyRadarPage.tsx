@@ -25,7 +25,8 @@ function WindowCard({ policy }: { policy: SubsidyPolicy }) {
       <div><span>申报时间</span><strong>{policy.applicationWindow}</strong></div>
     </div>
     <p className="subsidy-window-action">{policy.action}</p>
-    {policy.applicationUrl && <a className="subsidy-entry-link" href={policy.applicationUrl}>打开申报入口 ↗</a>}
+    {policy.applicationEntry && <p className="subsidy-window-action">申报入口：{policy.applicationEntry}</p>}
+    {policy.applicationUrl && <a className="subsidy-entry-link" href={policy.applicationUrl}>查看官方申报说明/入口 ↗</a>}
   </article>;
 }
 
@@ -36,7 +37,7 @@ export function SubsidyRadarPage() {
   const leads = coverageRecords.filter((item) => item.scanStatus === "lead_pending_verification");
 
   return <main>
-    <header className="page-hero subsidy-hero"><p className="eyebrow">SUBSIDY APPLICATION RADAR · VERIFIED AS OF 2026-08-03</p><h1>补贴申报雷达</h1><p>聚焦 Token、算力、数据、模型、场景和 OPC 支持；有效申报入口只展示已完成核验、当前可以行动的事项。</p></header>
+    <header className="page-hero subsidy-hero"><p className="eyebrow">补贴申报雷达 · 市级与经开区核验至 2026-11-19</p><h1>补贴申报雷达</h1><p>聚焦 Token、算力、数据、模型、场景和 OPC 支持；当前可申报事项仅展示经官方来源核验的入口。区级扫描日期和覆盖情况以各区域记录为准。</p></header>
     <SiteNav />
 
     <section className="subsidy-page">

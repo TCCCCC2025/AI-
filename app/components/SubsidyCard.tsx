@@ -23,7 +23,7 @@ export function SubsidyCard({ policy }: { policy: SubsidyPolicy }) {
       <div><span>支持机制</span><strong>{policy.mechanism}</strong></div>
     </div>
 
-    {policy.applicationUrl && <a className="subsidy-entry-link subsidy-entry-link-card" href={policy.applicationUrl}>打开申报入口 ↗</a>}
+    {policy.applicationUrl && <a className="subsidy-entry-link subsidy-entry-link-card" href={policy.applicationUrl}>查看官方申报说明/入口 ↗</a>}
 
     <div className="subsidy-tags">
       <section><h4>支持方向</h4><div>{policy.supportDirections.map((item) => <span key={item}>{item}</span>)}</div></section>
@@ -35,7 +35,7 @@ export function SubsidyCard({ policy }: { policy: SubsidyPolicy }) {
       <div className="subsidy-detail-grid">
         <section><h4>简要概要</h4><p>{policy.summary}</p></section>
         <section><h4>申报条件</h4><p>{policy.eligibility}</p></section>
-        <section><h4>申报入口</h4>{policy.applicationUrl ? <a className="source-link" href={policy.applicationUrl}>打开政策/申报入口 ↗</a> : <p>尚未检出公开入口，以当期通知为准。</p>}</section>
+        <section><h4>申报入口</h4>{policy.applicationUrl ? <a className="source-link" href={policy.applicationUrl}>查看官方申报说明/入口 ↗</a> : <p>尚未检出公开入口，以当期通知为准。</p>}{policy.applicationEntry && <p>{policy.applicationEntry}</p>}</section>
         <section><h4>企业机会</h4><p>{policy.businessImpact}</p></section>
         <section><h4>合规与边界</h4><p>{policy.complianceImpact}</p></section>
         <section><h4>行动提示</h4><p>{policy.action}</p></section>
