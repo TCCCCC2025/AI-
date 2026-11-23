@@ -19,8 +19,8 @@ test("renders the Beijing AI policy intelligence homepage", async () => {
   const html = await response.text();
 
   assert.match(html, /<title>北京 AI 政策情报/);
-  assert.match(html, /2026-11-19/);
-  assert.match(html, /第\s*(?:<!-- -->)?47(?:<!-- -->)?\s*周/);
+  assert.match(html, /2026-11-23/);
+  assert.match(html, /第\s*(?:<!-- -->)?48(?:<!-- -->)?\s*周/);
   assert.match(html, /经官方核验/);
   assert.match(html, /申报窗口雷达/);
   assert.match(html, /政策全景/);
@@ -41,7 +41,7 @@ test("renders the overview, weekly, and policy-category routes", async () => {
   assert.match(weeklyHtml, /本周最新政策/);
   assert.match(weeklyHtml, /截止/);
   assert.match(weeklyHtml, /人工智能的数理基础/);
-  assert.match(nationalHtml, /国家部委（29 项）/);
+  assert.match(nationalHtml, /国家部委（30 项）/);
   assert.match(nationalHtml, /企业机会/);
   assert.doesNotMatch(nationalHtml, /北京市级（14 项）/);
   assert.match(beijingHtml, /合规与业务影响/);
@@ -135,8 +135,8 @@ test("weekly page includes the previous week section", async () => {
 
 test("weekly page follows the current site cutoff and verified source note", async () => {
   const html = await (await render("/weekly")).text();
-  assert.match(html, /2026-11-16—2026-11-19/);
-  assert.match(html, /截至\s*(?:<!-- -->)?2026-11-19/);
+  assert.match(html, /2026-11-16—2026-11-22/);
+  assert.match(html, /截至\s*(?:<!-- -->)?2026-11-23/);
   assert.match(html, /仅展示北京/);
   assert.match(html, /人工智能的数理基础/);
 });

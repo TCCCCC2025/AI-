@@ -52,6 +52,19 @@ function plainUrlBlock(label, url) {
   return label + "：\n" + url;
 }
 
+function formatApplicationEntry(entry) {
+  const text = String(entry);
+  const urls = [...text.matchAll(/https?:\/\/[^\s，,；;。)）]+/g)]
+    .map((match) => match[0].replace(/[，,；;。)）]+$/g, ""));
+  if (!urls.length) return "申报入口：\n" + text;
+
+  const remainder = text.replace(/https?:\/\/[^\s，,；;。)）]+/g, "")
+    .replace(/或/g, " ")
+    .replace(/[，,；;。()（）\s]+/g, " ")
+    .trim();
+  return ["申报入口：", ...urls, ...(remainder ? ["补充说明：" + remainder] : [])].join("\n");
+}
+
 function formatApplicationWindow(policy) {
   const directions = policy.supportDirections.join("、");
   const beneficiaries = policy.beneficiaries.slice(0, 3).join("、");
@@ -69,7 +82,7 @@ function formatCurrentWindows(policies) {
     const source = officialSource(policy);
     const blocks = [formatApplicationWindow(policy), plainUrlBlock("政策原文", source?.url ?? "待核")];
     if (policy.applicationUrl && !policy.applicationEntry) blocks.push(plainUrlBlock("申报入口", policy.applicationUrl));
-    if (policy.applicationEntry) blocks.push("申报入口：\n" + policy.applicationEntry);
+    if (policy.applicationEntry) blocks.push(formatApplicationEntry(policy.applicationEntry));
     return blocks;
   }).join("\n\n");
 }

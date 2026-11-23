@@ -2,7 +2,7 @@ import { SiteNav } from "../components/SiteNav";
 import { previousWeeklyChanges, siteCutoff, weeklyChanges, weeklyPeriods } from "../policy-data";
 
 function WeeklyList({ items }: { items: typeof weeklyChanges }) {
-  return items.length ? <div className="weekly-list">{items.map((item) => { const showSource = Boolean(item.href) && item.changeType !== "截止" && item.status !== "已截止" && item.status !== "移出"; return <article className="weekly-card" key={item.title}><div><span className="change-type">{item.changeType}</span><time>{item.date}</time></div><h2>{showSource ? <a href={item.href}>{item.title} ↗</a> : item.title}</h2><p>{item.detail}</p><span className={`status ${item.status === "持续适用" ? "active" : item.status === "滚动核验" ? "rolling" : "review"}`}>{item.status}</span></article>; })}</div> : <div className="empty-state"><span className="empty-mark">—</span><div><h2>本周无已核验重大变化</h2><p>将继续跟踪官方发布和申报窗口。</p></div></div>;
+  return items.length ? <div className="weekly-list">{items.map((item) => { const showSource = Boolean(item.href); return <article className="weekly-card" key={item.title}><div><span className="change-type">{item.changeType}</span><time>{item.date}</time></div><h2>{showSource ? <a href={item.href}>{item.title} ↗</a> : item.title}</h2><p>{item.detail}</p><span className={`status ${item.status === "持续适用" ? "active" : item.status === "滚动核验" ? "rolling" : "review"}`}>{item.status}</span></article>; })}</div> : <div className="empty-state"><span className="empty-mark">—</span><div><h2>本周无已核验重大变化</h2><p>将继续跟踪官方发布和申报窗口。</p></div></div>;
 }
 
 export default function WeeklyPage() {
