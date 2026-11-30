@@ -19,8 +19,8 @@ test("renders the Beijing AI policy intelligence homepage", async () => {
   const html = await response.text();
 
   assert.match(html, /<title>北京 AI 政策情报/);
-  assert.match(html, /2026-11-23/);
-  assert.match(html, /第\s*(?:<!-- -->)?48(?:<!-- -->)?\s*周/);
+  assert.match(html, /2026-11-30/);
+  assert.match(html, /第\s*(?:<!-- -->)?49(?:<!-- -->)?\s*周/);
   assert.match(html, /经官方核验/);
   assert.match(html, /申报窗口雷达/);
   assert.match(html, /政策全景/);
@@ -41,7 +41,7 @@ test("renders the overview, weekly, and policy-category routes", async () => {
   assert.match(weeklyHtml, /本周最新政策/);
   assert.match(weeklyHtml, /截止/);
   assert.match(weeklyHtml, /人工智能的数理基础/);
-  assert.match(nationalHtml, /国家部委（30 项）/);
+  assert.match(nationalHtml, /国家部委（35 项）/);
   assert.match(nationalHtml, /企业机会/);
   assert.doesNotMatch(nationalHtml, /北京市级（14 项）/);
   assert.match(beijingHtml, /合规与业务影响/);
@@ -130,20 +130,21 @@ test("weekly page includes the previous week section", async () => {
   const html = await (await render("/weekly")).text();
   assert.match(html, /本周最新政策/);
   assert.match(html, /上周政策/);
-  assert.match(html, /北京市具身智能机器人产业高质量发展行动方案/);
+  assert.match(html, /北京市零碳工厂培育建设工作方案/);
+  assert.match(html, /国家数据局综合司关于组织开展第二批可信数据空间创新发展试点/);
 });
 
 test("weekly page follows the current site cutoff and verified source note", async () => {
   const html = await (await render("/weekly")).text();
-  assert.match(html, /2026-11-16—2026-11-22/);
-  assert.match(html, /截至\s*(?:<!-- -->)?2026-11-23/);
+  assert.match(html, /2026-11-23—2026-11-29/);
+  assert.match(html, /截至\s*(?:<!-- -->)?2026-11-30/);
   assert.match(html, /仅展示北京/);
-  assert.match(html, /人工智能的数理基础/);
+  assert.match(html, /可信数据空间/);
 });
 
 test("weekly current section only displays Beijing policy changes", async () => {
   const html = await (await render("/weekly")).text();
-  assert.match(html, /北京市科委、中关村管委会关于转发推荐国家重点研发计划/);
+  assert.match(html, /北京市政务服务和数据管理局关于组织开展北京市第一批可信数据空间创新发展试点/);
   assert.doesNotMatch(html, /上海市第一批算力生态合作伙伴名单公示/);
   assert.doesNotMatch(html, /南京市人工智能服务商、智能体开发商征集/);
   assert.doesNotMatch(html, /广州政务人工智能与城市可信数据空间建设答复/);

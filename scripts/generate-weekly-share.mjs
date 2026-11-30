@@ -97,7 +97,7 @@ function formatPolicyChanges(current, previous, periods) {
     "本周（" + periods.current + "）北京已核验事项：",
     current.length ? render(current) : "本周无已核验重大变化。",
     "上周（" + periods.previous + "）北京已核验事项：",
-    previous.length ? render(previous.slice(0, 5)) : "上周无已核验重大变化。",
+    previous.length ? render(previous) : "上周无已核验重大变化。",
   ].join("\n\n");
 }
 

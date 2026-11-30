@@ -47,6 +47,30 @@ const ETOWN_PORTAL = "https://zcdx.kfqgw.beijing.gov.cn";
 
 export const subsidyPolicies: SubsidyPolicy[] = [
   {
+    id: "bj-trusted-data-space-pilot-2026",
+    title: "北京市第一批可信数据空间创新发展试点暨国家第二批试点征集",
+    region: "北京市级",
+    supportDirections: ["企业、行业和城市可信数据空间", "高价值数据流通与授权运营", "高质量数据集和AI应用闭环"],
+    mechanism: "试点遴选/项目征集（非直接财政补贴）",
+    beneficiaries: ["在京独立法人企业", "行业可信数据空间运营主体", "承担城市级数据空间建设的市级单位"],
+    status: "current",
+    applicationWindow: "线上申报截至2026-12-04；区级/行业推荐截至2026-12-07",
+    amount: "非直接财政补贴；试点周期3年，专项资金或奖励以另行政策为准",
+    eligibility: "分企业、行业、城市三类主体申报；要求具备真实稳定场景、合法数据授权和运营能力。企业类原则上由链主企业牵头；城市类需市级统筹并提供公共数据授权证明。2025年已入选国家试点的主体不得重复申报。分类型的数据类别、场景数、服务企业数、数据集和营业收入门槛以市级通知附件指南为准。",
+    applicationUrl: "https://www.nda-tds.cn",
+    applicationEntry: "国家数据局试点申报平台 https://www.nda-tds.cn；线上截止12月4日，区级/行业推荐截止12月7日。市级通知要求推荐材料按规定盖章报送。",
+    basisPolicyIds: ["bj-trusted-data-space-pilot-2026", "nat-trusted-data-space-pilot-batch2-2026"],
+    sources: [
+      { title: "北京市政务服务和数据管理局关于组织开展北京市第一批可信数据空间创新发展试点暨国家数据局第二批可信数据空间创新发展试点征集工作的通知", url: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202611/t20261124_4956259.html", publisher: "北京市政务服务和数据管理局", sourceGrade: "official", evidence: "北京市级正式通知明确三类试点主体、线上申报时间、推荐节点和市级提交要求；政策本身未承诺直接补贴。" },
+      { title: "北京市可信数据空间创新发展试点申报指南（附件）", url: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202611/W020261124375885249273.pdf", publisher: "北京市政务服务和数据管理局", sourceGrade: "official", evidence: "官方附件细化企业、行业和城市类型的场景、数据、生态运营和收入门槛；申报前应按对应类型逐项对表。" },
+    ],
+    verifiedAt: "2026-11-30",
+    summary: "北京启动首批市级可信数据空间试点并择优推荐国家第二批，线上申报截至12月4日；重在数据授权、真实场景和可持续运营，不是现金补贴窗口。",
+    businessImpact: "数据空间运营、数据治理、安全合规、算力与行业模型服务可围绕链主和场景方形成联合申报/交付方案；客户经理应先识别企业、行业或城市三类主体，再核对与指南匹配度。",
+    complianceImpact: "需证明数据来源、授权边界、跨主体使用和场景真实性；城市类还需市级统筹与公共数据授权证明。不得将试点称为补贴，不得把国家第二批试点条件与北京本地类别混用。",
+    action: "立即按申报类型核验独立法人、链主资格、数据授权、稳定运行场景和量化门槛；线上12月4日截止，若拟通过区/行业推荐，提前确认推荐流程与12月7日节点，并留存盖章材料和提交回执。",
+  },
+  {
     id: "bj-high-end-ai-compute-2026",
     title: "2026 年北京市高精尖产业发展项目资金——算力券补贴",
     region: "北京市级",
@@ -322,7 +346,7 @@ export const subsidyPolicies: SubsidyPolicy[] = [
       { title: "关于公布2026年度符合条件的OPC成长社区名单的通知", url: "https://jxj.beijing.gov.cn/jxdt/tzgg/202611/t20261116_4947213.html", publisher: "北京市经济和信息化局", sourceGrade: "official", evidence: "官方公布17家符合第二批OPC专项服务券工作指南条件的成长社区；该名录是服务社区资格信息，不代表企业自动获券。" },
       { title: "符合条件的OPC成长社区名单（附件）", url: "https://jxj.beijing.gov.cn/jxdt/tzgg/202611/P020261116386810307378.pdf", publisher: "北京市经济和信息化局", sourceGrade: "official", evidence: "官方附件列明17家符合条件的OPC成长社区，需结合服务券指南和平台实时产品/额度核验。" },
     ],
-    verifiedAt: "2026-11-23",
+    verifiedAt: "2026-11-30",
     summary: "OPC专项服务券按常态化入口维护；市经信局已公布17家符合第二批指南条件的成长社区，但名录不等于企业自动获券或平台额度承诺。",
     businessImpact: "可把OPC团队、模型服务商、算力服务商和数据服务商纳入持续转化链路，先以小额消费验证再扩大服务。",
     complianceImpact: "常态化不等于额度永久可用，实际产品、消费流水和平台核验规则动态变化，不能用已截止批次替代当前入口。",
@@ -790,7 +814,7 @@ export const subsidyPolicies: SubsidyPolicy[] = [
     applicationEntry: "https://zhengce.beijing.gov.cn 或 https://zcdx.kfqgw.beijing.gov.cn；政策咨询 010-67857878 转 4、010-67857687，业务咨询 010-67803290",
     basisPolicyIds: ["dist-etown-ai-industry-events-2026", "dist-etown-token-economy-2026"],
     sources: [{ title: "北京经济技术开发区信息技术产业局关于开展2026年人工智能产业交流活动支持申报的通知", url: "https://kfqgw.beijing.gov.cn/zwgkkfq/2024zcwj/202611/t20261110_4940382.html", publisher: "北京经济技术开发区信息技术产业局", sourceGrade: "official", evidence: "官方通知明确申报期为11月11日至11月30日并列出政策兑现平台入口和咨询电话；公开正文未列统一支持金额。" }],
-    verifiedAt: "2026-11-23",
+    verifiedAt: "2026-11-30",
     summary: "经开区人工智能产业交流活动支持申报仍开放至11月30日；该项目支持活动组织，不应表述为企业Token或算力消费券。",
     businessImpact: "适合产业协会、园区和服务商联合组织AI供需对接、行业交流和客户生态活动，拓展活动支持与商机合作。",
     complianceImpact: "金额和申办资格待以办事指南/平台字段核验；活动支持不等于面向参会企业发放的普惠补贴。",
@@ -831,7 +855,7 @@ export const subsidyPolicies: SubsidyPolicy[] = [
     applicationEntry: "liqi@jxj.beijing.gov.cn（盖章PDF，产品/场景/解决方案三选一填报）",
     basisPolicyIds: ["bj-smart-robot-products-scenes-2026"],
     sources: [{ title: "北京市经济和信息化局关于征集智能机器人创新产品、典型应用场景及集成应用解决方案的通知", url: "https://jxj.beijing.gov.cn/zwgk/2024zcwj/202611/t20261102_4928200.html", publisher: "北京市经济和信息化局", sourceGrade: "official", evidence: "官方通知明确征集范围、申报条件、11月30日截止时间、指定邮箱和后续典型案例编制用途。" }],
-    verifiedAt: "2026-11-19",
+    verifiedAt: "2026-11-30",
     summary: "北京本周新增智能机器人产品、场景和集成方案征集，重点覆盖4D作业环境和机器人规模化应用。",
     businessImpact: "视联网感知、云网集成、设备维保、驻场运维和机器人本体可联合打造产品+场景+运维方案，抢占后续供需对接入口。",
     complianceImpact: "这是征集和案例遴选，不等同于已获财政支持；需对知识产权、场景真实性、数据安全和现场安全责任负责。",
@@ -867,9 +891,9 @@ const districtNames = ["东城区", "西城区", "朝阳区", "丰台区", "石�
 export const coverageRecords: CoverageRecord[] = districtNames.map((district) => {
   const verified = subsidyPolicies.filter((policy) => policy.region === district);
   if (verified.length > 0) {
-    const currentScan = district === "北京市级" || district === "北京经开区" ? "2026-11-23" : "2026-08-03";
-    const nextReview = district === "北京市级" || district === "北京经开区" ? "2026-11-30" : "2026-11-09";
-    return { district, scanStatus: "verified_records", lastScanned: currentScan, channelsChecked: ["政府政策库", "主管部门通知", "政策兑现平台"], leadCount: 0, nextReview };
+    const currentScan = district === "北京市级" || district === "北京经开区" ? "2026-11-30" : "2026-08-03";
+    const nextReview = district === "北京市级" || district === "北京经开区" ? "2026-12-07" : "2026-11-09";
+    return { district, scanStatus: "verified_records", lastScanned: currentScan, channelsChecked: ["政府政策库", "主管部门通知"], leadCount: 0, nextReview };
   }
   if (["朝阳区", "石景山区", "昌平区", "大兴区", "顺义区", "房山区"].includes(district)) {
     return { district, scanStatus: "scanned_no_official", lastScanned: "2026-08-03", channelsChecked: ["区政府网站", "区经信/科信部门", "政策兑现入口"], leadCount: 0, nextReview: "2026-11-09" };
