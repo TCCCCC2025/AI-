@@ -68,7 +68,8 @@ function formatApplicationEntry(entry) {
 function formatApplicationWindow(policy) {
   const directions = policy.supportDirections.join("、");
   const beneficiaries = policy.beneficiaries.slice(0, 3).join("、");
-  return policy.title + "：" + policy.applicationWindow + "；支持方向：" + directions + "；支持/金额：" + (policy.amount || "待核") + "；适用对象：" + (beneficiaries || "待核") + "。";
+  const amount = (policy.amount || "待核").replace(/[。；;]+$/g, "");
+  return policy.title + "：" + policy.applicationWindow + "；支持方向：" + directions + "；支持/金额：" + amount + "；适用对象：" + (beneficiaries || "待核") + "。";
 }
 
 function formatCurrentWindows(policies) {
@@ -129,7 +130,7 @@ function formatRegionalObservations(regional, periods) {
   ].join("\n\n");
 }
 
-export function formatWeeklyShare({ cutoff = siteCutoff, periods = weeklyPeriods, weekly = weeklyChanges, previous = previousWeeklyChanges, regional = priorityRegionWeeklyChanges, subsidies = subsidyPolicies, includeRegional = false } = {}) {
+export function formatWeeklyShare({ cutoff = siteCutoff, periods = weeklyPeriods, weekly = weeklyChanges, previous = previousWeeklyChanges, regional = priorityRegionWeeklyChanges, subsidies = subsidyPolicies, includeRegional = true } = {}) {
   const sections = [
     "【北京 AI 政策情报周更新｜" + formatChineseDate(cutoff.date) + "】",
     weekly.length
