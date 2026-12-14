@@ -41,6 +41,7 @@ test("区域覆盖状态不会把未检出区域当成正式政策", () => {
   assert.ok(coverageRecords.some((item) => item.scanStatus === "verified_records"));
   assert.ok(coverageRecords.some((item) => item.scanStatus === "scanned_no_official"));
   assert.ok(coverageRecords.some((item) => item.scanStatus === "lead_pending_verification"));
-  assert.ok(coverageRecords.some((item) => item.scanStatus === "not_scanned"));
+  assert.ok(coverageRecords.every((item) => item.lastScanned === "2026-12-14"));
+  assert.ok(coverageRecords.every((item) => item.nextReview === "2026-12-21"));
   assert.equal(subsidyMetrics.verifiedRegions, coverageRecords.filter((item) => item.scanStatus === "verified_records").length);
 });

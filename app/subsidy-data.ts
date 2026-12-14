@@ -64,7 +64,7 @@ export const subsidyPolicies: SubsidyPolicy[] = [
       { title: "北京市政务服务和数据管理局关于组织开展北京市第一批可信数据空间创新发展试点暨国家数据局第二批可信数据空间创新发展试点征集工作的通知", url: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202611/t20261124_4956259.html", publisher: "北京市政务服务和数据管理局", sourceGrade: "official", evidence: "北京市级正式通知明确三类试点主体、线上申报时间、推荐节点和市级提交要求；政策本身未承诺直接补贴。" },
       { title: "北京市可信数据空间创新发展试点申报指南（附件）", url: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202611/W020261124375885249273.pdf", publisher: "北京市政务服务和数据管理局", sourceGrade: "official", evidence: "官方附件细化企业、行业和城市类型的场景、数据、生态运营和收入门槛；申报前应按对应类型逐项对表。" },
     ],
-    verifiedAt: "2026-12-11",
+    verifiedAt: "2026-12-14",
     summary: "北京市首批可信数据空间线上申报已于12月4日截止，推荐节点12月7日已过；这是三年试点遴选，不是现金补贴窗口。",
     businessImpact: "数据空间运营、数据治理、安全合规、算力与行业模型服务可围绕链主和场景方形成联合申报/交付方案；客户经理应先识别企业、行业或城市三类主体，再核对与指南匹配度。",
     complianceImpact: "需证明数据来源、授权边界、跨主体使用和场景真实性；城市类还需市级统筹与公共数据授权证明。不得将试点称为补贴，不得把国家第二批试点条件与北京本地类别混用。",
@@ -928,6 +928,51 @@ export const subsidyPolicies: SubsidyPolicy[] = [
     complianceImpact: "案例材料须有真实项目证据并保护客户敏感信息、商业秘密和个人信息；无统一金额或公开平台，不能将入选表述为获得资金。",
     action: "立即联系区级/行业推荐单位确认收件时间，准备盖章案例、授权与脱敏证明、整改闭环和效果指标，确保推荐单位12月15日前报送。",
   },
+  {
+    id: "bj-science-award-nomination-2026",
+    title: "北京市2026年度科学技术奖励提名",
+    region: "北京市级",
+    supportDirections: ["科学技术进步成果", "科技创新与产业化成果", "符合奖励办法的在京创新项目"],
+    mechanism: "科技奖励提名（非普惠补贴）",
+    beneficiaries: ["符合奖励办法的在京科研机构和企业", "成果完成单位及完成人", "符合资格的提名单位"],
+    status: "current",
+    applicationWindow: "项目提名截至2026-12-31 17:30；电子材料受理至2027-01-19 17:30；仅获奖项目按要求提交纸质材料至2027-01-29 17:30",
+    amount: "按奖励等级和正式办法确定；公开提名通知未列单项目统一金额，不应按补贴理解",
+    eligibility: "候选项目、完成单位、完成人及提名渠道须符合《北京市科学技术奖励办法》与年度提名工作手册；提名资格、成果完成时间、知识产权和材料签章以正式办法及系统字段为准。",
+    applicationUrl: "https://sta.kw.beijing.gov.cn/jltm/",
+    applicationEntry: "北京市科技奖励提名系统 https://sta.kw.beijing.gov.cn/jltm/；政策通知 https://kw.beijing.gov.cn/zwgk/zwgksbrl/202612/t20261202_4962607.html",
+    basisPolicyIds: ["bj-science-award-nomination-2026"],
+    sources: [
+      { title: "北京市2026年度科学技术奖励提名工作通知", url: "https://kw.beijing.gov.cn/zwgk/zwgksbrl/202612/t20261202_4962607.html", publisher: "北京市科学技术委员会、中关村科技园区管理委员会", sourceGrade: "official", evidence: "通知明确项目提名截止12月31日17:30、电子受理至2027年1月19日17:30，纸质材料仅针对获奖项目另行提交。" },
+      { title: "北京市科学技术奖励办法", url: "https://kw.beijing.gov.cn/zwgk/zcwj/202612/t20261202_4962572.html", publisher: "北京市科学技术委员会、中关村科技园区管理委员会", sourceGrade: "official", evidence: "奖励制度依据；奖项条件和奖励等级以办法、年度手册及系统要求为准。" },
+    ],
+    verifiedAt: "2026-12-14",
+    summary: "北京市科技奖励提名当前开放，项目提名截至12月31日17:30；属于科技成果奖励，不是普惠算力券或普通补贴。",
+    businessImpact: "已完成并具有产业化或应用价值的AI、数据、算力、安全、视联网和智能运维成果可评估提名，提名材料也有助于沉淀客户标杆与联合创新证明。",
+    complianceImpact: "不得把提名等同获奖或财政补贴；完成单位、完成人、知识产权、成果应用与提名资格必须按奖励办法和年度提名手册核验。",
+    action: "先确认提名资格与成果完成时间，组织完成人和完成单位核对知识产权、应用证明、第三方评价及签章；12月31日17:30前完成系统提名并留存回执。",
+  },
+  {
+    id: "bj-green-low-carbon-tech-scenes-2026",
+    title: "北京市绿色低碳先进技术和应用场景征集（含数字基础设施节能）",
+    region: "北京市级",
+    supportDirections: ["数据中心和数字基础设施节能降碳", "智慧能碳管理", "绿色供应链数字化", "低碳智能运维", "零碳园区场景"],
+    mechanism: "技术推荐/应用场景征集（非直接财政补贴）",
+    beneficiaries: ["技术供给单位", "园区与项目业主", "数字基础设施和机房运维企业", "能碳平台及系统集成服务商"],
+    status: "current",
+    applicationWindow: "2026-12-20 18:00前邮件报送",
+    amount: "无本通知直接补贴；入选技术或场景纳入推荐/供需对接，后续建设资金另按项目政策执行",
+    eligibility: "技术类需具备自主知识产权并提交第三方检测或评估材料；场景需位于北京、产权及实施边界清晰，需求方应有实际合作需要；细节按市发展改革委通知及附件核对。",
+    applicationUrl: "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261211_4984709.htm",
+    applicationEntry: "将盖章材料按通知要求于2026年12月20日18:00前发送至 hzc@fgw.beijing.gov.cn；按技术供给或场景需求类别提交。",
+    basisPolicyIds: ["bj-green-low-carbon-tech-scenes-2026"],
+    sources: [{ title: "北京市发展改革委关于组织开展2026年绿色低碳先进技术和应用场景征集工作的通知", url: "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261211_4984709.htm", publisher: "北京市发展和改革委员会", sourceGrade: "official", evidence: "官方通知明确征集方向、主体条件、邮箱和12月20日18:00截止时间；属于技术/场景征集而非财政补贴通知。" }],
+    verifiedAt: "2026-12-14",
+    summary: "北京绿色低碳技术与场景征集12月20日18:00截止，数字基础设施节能、能碳平台和低碳智能运维均在关注方向内。",
+    businessImpact: "机房/数据中心节能改造、云网集成、设备维保、能碳平台和泛行业IT运维团队可与北京园区或设施业主联合申报，形成后续项目合作线索。",
+    complianceImpact: "这是遴选/征集，不是直接资金申报；技术类知识产权和第三方评估、场景类属地与业主需求需有证明，不得将入选表述为已获补贴。",
+    action: "12月20日18:00前核对所属申报类别、专利/检测报告或场景业主授权，按通知邮箱提交盖章材料并保存发送回执。",
+  },
 ];
 
 export const subsidyThemes = ["算力", "Token", "数据", "场景", "模型", "OPC"] as const;
@@ -937,17 +982,12 @@ const districtNames = ["东城区", "西城区", "朝阳区", "丰台区", "石�
 export const coverageRecords: CoverageRecord[] = districtNames.map((district) => {
   const verified = subsidyPolicies.filter((policy) => policy.region === district);
   if (verified.length > 0) {
-    const currentScan = district === "北京市级" || district === "北京经开区" ? "2026-12-11" : "2026-08-03";
-    const nextReview = district === "北京市级" || district === "北京经开区" ? "2026-12-18" : "2026-11-09";
-    return { district, scanStatus: "verified_records", lastScanned: currentScan, channelsChecked: ["政府政策库", "主管部门通知"], leadCount: 0, nextReview };
-  }
-  if (["朝阳区", "石景山区", "昌平区", "大兴区", "顺义区", "房山区"].includes(district)) {
-    return { district, scanStatus: "scanned_no_official", lastScanned: "2026-08-03", channelsChecked: ["区政府网站", "区经信/科信部门", "政策兑现入口"], leadCount: 0, nextReview: "2026-11-09" };
+    return { district, scanStatus: "verified_records", lastScanned: "2026-12-14", channelsChecked: ["区政府政策/通知栏目", "区科信/经信部门公开信息", "政策兑现/申报栏目"], leadCount: 0, nextReview: "2026-12-21" };
   }
   if (district === "门头沟区") {
-    return { district, scanStatus: "lead_pending_verification", lastScanned: "2026-08-03", channelsChecked: ["区级公开平台", "园区/平台动态"], leadCount: 1, nextReview: "2026-11-09" };
+    return { district, scanStatus: "lead_pending_verification", lastScanned: "2026-12-14", channelsChecked: ["区政府政策/通知栏目", "区科信/经信部门公开信息", "政策兑现/申报栏目"], leadCount: 1, nextReview: "2026-12-21" };
   }
-  return { district, scanStatus: "not_scanned", lastScanned: "—", channelsChecked: [], leadCount: 0, nextReview: "2026-11-09" };
+  return { district, scanStatus: "scanned_no_official", lastScanned: "2026-12-14", channelsChecked: ["区政府政策/通知栏目", "区科信/经信部门公开信息", "政策兑现/申报栏目"], leadCount: 0, nextReview: "2026-12-21" };
 });
 
 export function currentSubsidies(): SubsidyPolicy[] {

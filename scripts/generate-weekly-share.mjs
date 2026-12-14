@@ -36,7 +36,7 @@ function deadlineSortValue(policy) {
 
 function recentClosedPolicies(policies, cutoffDate) {
   const cutoff = Date.parse(cutoffDate + "T00:00:00Z");
-  const maxAge = 30 * 24 * 60 * 60 * 1000;
+  const maxAge = 7 * 24 * 60 * 60 * 1000;
   return policies
     .filter((policy) => policy.status === "closed")
     .filter((policy) => {
