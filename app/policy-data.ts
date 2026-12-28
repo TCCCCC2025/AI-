@@ -40,8 +40,8 @@ export type PolicyWithBrief = Policy & PolicyAnalysis & {
 export type PolicyGroup = { id: "national" | "beijing" | "districts" | "regions"; title: string; note: string; policies: PolicyWithBrief[] };
 
 export const siteCutoff = {
-  date: "2026-12-14",
-  isoWeek: 51,
+  date: "2026-12-28",
+  isoWeek: 53,
 } as const;
 
 function shiftDate(date: string, days: number) {
@@ -73,6 +73,8 @@ const policyGroupsBase = [
     note: "与北京企业机会、合规或基础设施直接相关的国家政策基线。",
     policies: [
       { title: "新一代人工智能国家科技重大专项2027年度第一批公开项目申报指南", issuer: "科学技术部", date: "2026-11-27", themes: "AI / 大模型 / 智能体 / 科研申报", href: "https://service2.most.gov.cn/kjjh_tztg_all/20261127/5946.html", status: "滚动核验" },
+      { title: "国家发展改革委、国家数据局关于开展数据赋能服务业扩能提质行动的通知", issuer: "国家发展改革委、国家数据局", date: "2026-12-09", themes: "数据 / AI / 服务业数智化 / 算力 / 可信数据空间", href: "https://www.ndrc.gov.cn/xwdt/tzgg/202612/t20261223_1410784.html", status: "持续适用" },
+      { title: "工业和信息化部等九部门关于印发《国家人形机器人产业标准体系建设指南（2026版）》的通知", issuer: "工业和信息化部等九部门", date: "2026-12-18", themes: "具身智能 / 人形机器人 / AI / 数据 / 安全标准", href: "https://wap.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_07ac797da30e4e739883264e1f5e65be.html", status: "持续适用" },
       { title: "住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见", issuer: "住房城乡建设部等9部门", date: "2026-12-04", themes: "AI / 智能体 / 城市治理 / 数据 / 云网 / 安全", href: "https://www.cac.gov.cn/2026-12/04/c_1798143423712626.htm", status: "持续适用" },
       { title: "工业和信息化部办公厅关于规范互联网数据中心业务计费管理工作的通知", issuer: "工业和信息化部办公厅", date: "2026-12-04", themes: "算力 / 数据中心 / Token计费 / 合规", href: "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_251a00b61a8e40b89aca16012e059fed.html", status: "持续适用" },
       { title: "工业和信息化部关于批准人工智能、算力网络等行业标准的公告（2026年第33号）", issuer: "工业和信息化部", date: "2026-12-07", themes: "AI / 模型管理 / 算力调度 / 网络安全 / 标准", href: "https://wap.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_7e0c0c8d2fd34cfda3f52bbccc4766eb.html", status: "滚动核验" },
@@ -122,6 +124,8 @@ const policyGroupsBase = [
     note: "北京本市的政策、实施方案及可与企业行动直接关联的兑现机制。",
     policies: [
       { title: "北京市经济和信息化局关于印发《北京市高精尖产业数据高质量发展行动计划（2026—2028年）》的通知", issuer: "北京市经济和信息化局", date: "2026-12-02", themes: "高质量数据集 / 数据 / AI / 具身智能 / 工业", href: "https://jxj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261202_4962184.html", status: "持续适用" },
+      { title: "北京市经济和信息化局关于发布2026年第四批人工智能高质量数据集需求清单公开征集建设单位的通知", issuer: "北京市经济和信息化局", date: "2026-12-21", themes: "AI / 高质量数据集 / 大模型 / 智能体 / 数据合规", href: "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202612/t20261221_5007289.html", status: "滚动核验" },
+      { title: "北京市政务服务和数据管理局关于组织开展2026北京市智慧城市场景创新需求清单（第七批）揭榜工作的通知", issuer: "北京市政务服务和数据管理局", date: "2026-12-25", themes: "AI / 智能体 / 城市治理 / 安全 / 视联网 / 智能运维", href: "https://zwfwj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261224_5015404.html", status: "滚动核验" },
       { title: "北京市广播电视局等部门关于印发《北京市促进“人工智能+视听”产业高质量发展行动方案（2025—2029年）》的通知", issuer: "北京市广播电视局等部门", date: "2026-12-07", themes: "AI / 视听 / 高质量数据集 / 模型 / 智能体 / 安全治理", href: "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202612/t20261207_4973469.html", status: "持续适用" },
       { title: "北京市发展和改革委员会关于组织开展2026年绿色低碳先进技术和应用场景征集工作的通知", issuer: "北京市发展和改革委员会", date: "2026-12-11", themes: "AI / 智能运维 / 能碳管理 / 数据中心 / 场景", href: "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261211_4984709.htm", status: "滚动核验" },
       { title: "北京市科学技术委员会、中关村科技园区管理委员会关于2026年度北京市科学技术奖励提名工作的通知", issuer: "北京市科学技术委员会、中关村科技园区管理委员会", date: "2026-12-02", themes: "AI / 科研成果 / 科技奖励 / 提名", href: "https://kw.beijing.gov.cn/zwgk/zwgksbrl/202612/t20261202_4962607.html", status: "滚动核验" },
@@ -194,6 +198,8 @@ const policyGroupsBase = [
       { title: "海淀区：关于全面打造OPC创业生态的若干措施", issuer: "中关村科学城管委会", date: "2026-04-08", themes: "AI / 大模型", href: "https://zyk.bjhd.gov.cn/zwdt/zcwj/202604/t20260414_4811721.shtml", status: "持续适用" },
       { title: "北京经开区：进一步加快建设全域人工智能之城实施方案（2026—2027年）", issuer: "北京经开区管委会", date: "2026-01-29", themes: "AI / 大模型 / 算力 / 数据", href: "https://kfqgw.beijing.gov.cn/zwgkkfq/2024zcwj/202601/t20260130_4478660.html", status: "持续适用" },
       { title: "经开区：2026年具身智能产业政策相关事项申报通知", issuer: "北京经济技术开发区机器人和智能制造产业局", date: "2026-09-22", themes: "AI / 具身智能 / 机器人 / 场景", href: "https://kfqgw.beijing.gov.cn/zwgkkfq/2024zcwj/202609/t20260921_4874528.html", status: "滚动核验" },
+      { title: "丰台区支持人工智能OPC创新发展若干措施（2026—2028年）", issuer: "中关村科技园区丰台园管理委员会等五部门", date: "2026-12-25", themes: "AI / OPC / Token / 算力 / 数据 / 场景", href: "https://www.bjft.gov.cn/ftq/xxfb/ftzcwj/ftbmwj/202612/t20261224_234037.shtml", status: "持续适用" },
+      { title: "平谷区支持信息软件服务业科技创新发展资金第二批项目申报通知", issuer: "北京市平谷区科学技术和经济信息化局", date: "2026-12-23", themes: "AI / 软件 / 信息服务 / 研发投入", href: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261223_5012917.html", status: "滚动核验" },
     ],
   },
   {
@@ -220,13 +226,28 @@ const policyGroupsBase = [
       { title: "市工业和信息化局关于发布2026年模型券（申领）项目（第二批）申请指南的通知", issuer: "深圳市工业和信息化局", date: "2026-09-07", themes: "AI / 大模型 / 算力 / 资金", href: "https://gxj.sz.gov.cn/szsgyhxxhjwzgkml/szsgyhxxhjwzgkml/qt/tzgg/content/post_12970192.html", status: "滚动核验" },
       { title: "深圳市工业和信息化局等关于印发《深圳市推动人工智能与应用发展行动计划（2026—2028年）》的通知", issuer: "深圳市工业和信息化局、发展改革委、科技创新局", date: "2026-09-04", themes: "AI / 大模型 / 数据 / 算力 / 安全 / 视联网", href: "https://gxj.sz.gov.cn/gkmlpt/content/12/12965/post_12965466.html", status: "持续适用" },
       { title: "深圳市2026年政务领域人工智能应用场景清单（第二批）", issuer: "深圳市政务服务和数据管理局", date: "2026-12-10", themes: "AI / 政务场景 / 智能体 / 数据 / 安全", href: "https://www.sz.gov.cn/szzsj/gkmlpt/content/13/13106/post_13106797.html", status: "持续适用" },
-      { title: "广州市人工智能发展促进条例", issuer: "广州市人民代表大会常务委员会", date: "2026-12-09", themes: "AI / 算力 / 数据 / 场景 / 安全治理 / 地方立法", href: "https://www.rd.gz.cn/zyfb/cwhgg/content/post_271551.html", status: "滚动核验" },
+      { title: "广州市人工智能发展促进条例", issuer: "广州市人民代表大会常务委员会", date: "2026-12-09", themes: "AI / 算力 / 数据 / 场景 / 安全治理 / 地方立法", href: "https://www.gz.gov.cn/szgzkfgx/zdgz/content/post_11167771.html", status: "滚动核验" },
+      { title: "上海市关于加快人工智能驱动创新创业生态建设的实施意见", issuer: "上海市人民政府办公厅", date: "2026-12-23", themes: "AI / OPC / Token / 算力 / 场景 / 人才", href: "https://www.shanghai.gov.cn/nw12344/20261223/57b7e1f7214842e1b39cb06ede790937.html", status: "持续适用" },
+      { title: "上海市关于加快人工智能驱动创新创业生态建设的若干措施", issuer: "上海市经济和信息化委员会", date: "2026-12-22", themes: "AI / OPC / Token / 词元补贴 / 创业支持", href: "https://www.shanghai.gov.cn/cmsres/8b/8b514511e5c448d6bb2004361b6da7cd/8a8c5fa491159bac9b2bbc6183256fbf.pdf", status: "持续适用" },
+      { title: "苏州市人工智能产业发展和应用促进条例", issuer: "苏州市人民代表大会常务委员会", date: "2026-12-01", themes: "AI / 大模型 / 具身智能 / OPC / 数据 / 算力 / 安全", href: "https://www.suzhou.gov.cn/szsrmzf/gbdfxfg/202612/22dbc0bc54ab43d5b606b51972297594.shtml", status: "持续适用" },
+      { title: "南京市人工智能产业发展和创新应用促进条例", issuer: "南京市人民代表大会常务委员会", date: "2026-12-18", themes: "AI / 大模型 / 具身智能 / 数据 / 算力 / OPC / 安全", href: "https://www.jsrd.gov.cn/qwfb/d_sjfg/202612/t20261218_1380045.shtml", status: "持续适用" },
       { title: "深圳市龙岗区人工智能（机器人）署关于延长2026年龙岗区场景应用揭榜项目榜单征集申报受理时限的通知", issuer: "深圳市龙岗区人工智能（机器人）署", date: "2026-09-03", themes: "AI / 场景 / 机器人", href: "https://www.lg.gov.cn/xxgk/zwgk/tzgg/content/post_12966833.html", status: "滚动核验" },
     ],
   },
 ];
 
 const tailoredBriefs: Record<string, Pick<PolicyWithBrief, "summary" | "businessImpact" | "complianceImpact" | "action">> = {
+  "国家发展改革委、国家数据局关于开展数据赋能服务业扩能提质行动的通知": { summary: "国家发展改革委、国家数据局部署生产性与生活性服务业数智化升级，覆盖科技服务、供应链金融、节能环保、商务、医疗健康和文旅等方向，并提出可信数据空间、数据流通和全国算力监测调度等举措；不是企业申报指南。", businessImpact: "为AI、大数据、云网集成、可信数据空间和泛行业IT运维提供跨行业需求方向，尤其可结合服务业数据治理、模型应用、算力设施和绿色运维形成项目储备。", complianceImpact: "通知要求加强服务业数据安全和合规流通；政策方向不构成单项资金、招标或客户项目承诺，具体资金和试点仍需以后续地方细则为准。", action: "按科技服务、金融、医疗、文旅、绿色服务等行业建立数据与AI场景清单，核对数据授权、隐私和安全边界，跟踪地方实施方案与场景清单。" },
+  "工业和信息化部等九部门关于印发《国家人形机器人产业标准体系建设指南（2026版）》的通知": { summary: "工信部等九部门发布人形机器人产业标准体系建设指南，覆盖基础共性、类脑与智算、肢体与部组件、整机与系统、应用及安全伦理；提出到2028年完成至少100项关键标准制定。", businessImpact: "机器人本体、模型算法、灵巧手、接口中间件、仿真、检测验证及行业集成运维团队可据标准体系提前准备产品和项目验收能力。", complianceImpact: "这是标准体系建设指南，不是企业补贴或本轮申报通知；逐项区分指南目标与后续正式标准，按实际适用标准及实施日期执行。", action: "产品、研发和交付团队建立标准映射表，优先核对人机协作、安全、数据、模型、接口和测试验证要求，跟踪正式标准发布和应用场景要求。" },
+  "北京市经济和信息化局关于发布2026年第四批人工智能高质量数据集需求清单公开征集建设单位的通知": { summary: "北京市经信局发布第四批AI高质量数据集需求并公开征集建设单位；申报主体须为在京登记的独立法人企业或新型研发机构，材料按需求清单提交至指定邮箱，截止2027年1月31日。同一单位牵头或参与总数不超过5个，建设周期原则上不超过12个月。", businessImpact: "数据集建设方可与需求单位围绕模型训练、性能提升和行业落地组队；数据治理、采集标注、质量评测、合规流通、模型验证和持续运营都可能形成协同交付机会。", complianceImpact: "本通知没有给出当期固定补贴金额；数据需有合法来源、授权边界和知识产权保障，完成验收、合同及交易后才可按未来发布的高精尖产业资金程序申请数据相关奖励。公开附件未在本次回读中逐项解析，不能臆测具体需求条目。", action: "先核对官方需求清单附件并选定需求序号，再准备盖章申报书、团队/资金能力与数据合规证明，按规定邮件主题于2027年1月31日前发送；每家牵头或参与总数控制在5个以内。" },
+  "北京市政务服务和数据管理局关于组织开展2026北京市智慧城市场景创新需求清单（第七批）揭榜工作的通知": { summary: "北京市发布第七批13项智慧城市场景并启动揭榜，覆盖站区服务、药品报检、区块链、劳动仲裁、政务办理、统计审核、安全生产、无人车、校园采购、建筑监管和非机动车治理等。申报截止2027年1月15日17:00，攻关周期不超过1年。", businessImpact: "AI/智能体、数据平台、区块链、视联网、安全生产、云网集成和智能运维团队可与场景责任单位联合形成验证项目及后续交付机会。", complianceImpact: "主体须依法设立、信用良好且财务制度健全，可联合申报；通知未承诺财政补贴，场景揭榜也不等于采购授标。附件中的细项和联系方式需逐项核对，不能替代正式附件。", action: "从官方13项清单筛选匹配场景，登录数智北京创新中心门户的“场景培育”栏目查看附件和对接要求，确认牵头单位、联合体、周期和交付指标后于1月15日17:00前提交。" },
+  "平谷区支持信息软件服务业科技创新发展资金第二批项目申报通知": { summary: "平谷区第二批信软服务业资金支持上一年度研发投入：研发费用500万至5000万元支持比例不超过1%，5000万至1.5亿元不超过2%，1.5亿至5亿元不超过5%，5亿至10亿元不超过7%，10亿至20亿元不超过9%，20亿元以上不超过10%；单企年度兑现总额不超过10亿元，较大金额可按预算分两年兑现。申报期为2026年12月24日至2027年1月12日。", businessImpact: "在平谷注册并完成统计登记的软件、信息服务及AI企业可核对研发投入和财务口径；软件研发、数据服务、模型与系统集成项目可形成政策兑现和客户经营机会。", complianceImpact: "主体须在平谷登记注册、完成统计登记且无失信惩戒；研发费用按企业报表口径，已获本区其他现行政策支持的同一实施内容原则上不重复支持。", action: "由财务、研发和客户经理联合核验研发费用区间、审计/报表与平谷统计登记，1月12日前通过北京市政策兑现专区提交；联系人田伟杰，010-69984995，xxhjsk@bjpg.gov.cn。" },
+  "丰台区支持人工智能OPC创新发展若干措施（2026—2028年）": { summary: "丰台区面向在区经营的OPC、OPC社区及服务主体建立AI创业支持组合：社区综合发展质效支持最高50万元；经社区向入驻OPC发放词元/模型券和算力券，按实际使用量最高支持50%，单社区每年最高200万元；另有公共数据试验、订单对接及成果转化等安排。", businessImpact: "丰台区OPC、模型/算力服务商、数据应用团队和园区运营方可围绕社区入驻、服务供给、数据试验及订单场景形成协作；系统集成、云网和合规服务也可作为社区配套能力。", complianceImpact: "该政策是区级制度措施，不等于当前已开放的兑现批次；适用主体须在丰台范围经营，具体申报入口、批次、费用口径和评审材料仍待配套通知。词元/算力券上限按社区年度口径，不应误写为单家企业最高200万元。", action: "先核实企业经营地、OPC身份和社区关系，按实际消费留存模型/算力订单、发票和调用记录；联系丰台园及区科信部门确认首批兑现指南，未见官方入口前不承诺即时申报。" },
+  "上海市关于加快人工智能驱动创新创业生态建设的实施意见": { summary: "上海市政府办公厅提出建设OPC社区、数智云端社区平台、人才与场景服务，并鼓励各区提供启动资金、贷款贴息和研发补贴，市区依托社区发放词元额度；相关额度及运行规则由配套措施和平台落实。", businessImpact: "面向上海OPC、创业社区、模型/工具平台、专业服务与产业场景企业，可能带来社区运营、Token服务、首场景和首订单合作机会。", complianceImpact: "这是上海本地政策，不能用于北京主体申报；实施意见未列统一个人/企业额度和申报入口，需以市级配套措施、所在区细则和数智云端平台规则为准。", action: "在沪客户先确认社区与主体资格，关注市级平台开放和所在区实施细则；服务商应准备合规模型、调用计量和服务记录，不把方向性条款当作已到账补贴。" },
+  "上海市关于加快人工智能驱动创新创业生态建设的若干措施": { summary: "上海配套措施明确：OPC社区按培育成效最高奖励500万元；市区依托OPC社区发放词元额度，每家入选社区总额度不超过500万元，按免申即享、即用即补方式提供每月最高5000元、每家OPC累计最高5万元。", businessImpact: "上海OPC可围绕社区入驻、合规模型/智能体调用和首场景形成可执行路径；服务商可争取进入社区技能库和云端平台，但需要等待平台实开与具体社区运营规则。", complianceImpact: "明确额度是上海市、区对社区及OPC的支持安排，非北京补贴；主政策没有通用公共申报入口或统一截止日，账户发放与资格核验需依市级平台和入选社区细则。", action: "核对所在区与OPC社区是否入选、平台账户是否开放、服务模型是否合规并可计量；保存主体/社区关系、调用量和账单，避免把社区上限误认为单家企业额度。" },
+  "苏州市人工智能产业发展和应用促进条例": { summary: "苏州条例自2026年12月1日起施行，覆盖人工智能产业、数据集和公共数据、算力、场景开放、OPC、系统集成与安全治理；政府门户本周刊载完整条例文本。", businessImpact: "苏州当地的制造、能源、建筑、交通、金融和政务场景可带动垂类模型、数据治理、云网集成、智能运维和具身智能合作；条例提出政策措施动态制定，不代表存在当期专项申报。", complianceImpact: "适用于苏州市行政区域，不能作为北京申报依据；条例中的支持方向不是统一补贴金额，项目与场景仍须以市、区配套政策和正式申报通知为准。", action: "有苏州业务的团队按当地客户梳理可落地场景，持续跟踪市、区支持细则，并将数据授权、算法治理、生成内容标识及安全责任纳入方案。" },
+  "南京市人工智能产业发展和创新应用促进条例": { summary: "南京条例覆盖AI全产业链、垂类模型和智能体、具身智能、OPC、可信数据空间、普惠算力、场景开放和安全治理；条例于12月2日获江苏省人大常委会批准，12月18日发布正式文本。", businessImpact: "对南京AI项目而言，场景开放、行业数据集、模型与机器人、软件服务商转型、政务/制造/能源/交通等应用以及运维集成均成为制度化方向。", complianceImpact: "地方条例规定发展支持框架，不等于当期资金申报或政府采购承诺；项目主体、具体资金和采购仍以南京市及区级后续实施文件为准。", action: "在南京经营的客户按领域梳理数据、算力、模型、OPC和场景合作机会，跟进条例落地的年度清单及区级配套，并提前完善备案、数据与安全合规材料。" },
+  "广州市人工智能发展促进条例": { summary: "广州条例于2026年12月23日在市政府门户公布，2027年1月1日起施行；确立算力、公共数据、场景开放、产业促进与分类监管框架，市级部门表示后续将出台算力券、词元券专项政策。", businessImpact: "广州AI、算力、数据、场景和安全服务企业可提前布局公共服务平台与场景清单对接，后续券政策可能形成模型调用和算力消费支持。", complianceImpact: "条例当前尚未生效，且算力券、词元券尚属后续政策计划；无已公开申请金额和入口，不得按已开放补贴宣讲。", action: "准备广州客户与合规模型服务能力清单，关注2027年1月1日生效及后续算力券/词元券正式通知、入口和资格条件。" },
   "北京市科学技术委员会、中关村科技园区管理委员会关于2026年度北京市科学技术奖励提名工作的通知": { summary: "北京市2026年度科技奖励项目提名截至12月31日17:30，电子材料受理至2027年1月19日17:30；这是成果奖励提名，不是普惠补贴。", businessImpact: "AI、数据、算力、安全、视联网与智能运维等已形成应用成效的创新成果，可评估提名并沉淀客户标杆和联合创新证明。", complianceImpact: "候选项目、完成单位、完成人、提名资格和知识产权须符合奖励办法及年度手册；提名不代表获奖或拨款。", action: "先核验提名渠道、成果完成时间、知识产权与应用证明，12月31日17:30前完成系统提名并留存回执。" },
   "工业和信息化部关于批准人工智能、算力网络等行业标准的公告（2026年第33号）": { summary: "工信部公告批准213项行业标准，其中包含模型管理平台全生命周期管理、大模型应用成熟度评估、多模态理解大模型能力和大模型算力资源调度平台等标准；相关标准主要自2027年4月1日起实施。", businessImpact: "模型平台建设方、AI应用方、系统集成商、算力调度和云网运营团队可提前对照生命周期治理、平台评估、模型能力和调度接口要求完善产品与投标材料。", complianceImpact: "这是已批准的行业标准公告，不等于所有标准自发布日起实施；逐项核对附件实施日期和适用范围，公告中相关YD/T标准多自2027年4月1日起实施。", action: "技术、交付和售前联合建立标准差距表，优先核验模型发布、部署、服务、下线流程及资源调度能力，按标准实施日期制定改造计划。" },
   "水利部办公厅、国家数据局综合司关于发布数字孪生水利体系建设应用场景清单的通知": { summary: "水利部与国家数据局发布前期征集形成的数字孪生水利应用场景清单，要求入选单位按申报书计划推进建设、要素保障和协同实施；属于场景落地清单，不是新申报或补贴通知。", businessImpact: "水利数字孪生、AI识别与预测、遥感/视频感知、数据治理、云网集成和智能运维企业可据场景清单识别后续复制推广与供应链合作方向。", complianceImpact: "通知面向既有入选单位推进场景，未开放新的普遍申报窗口，也未承诺资金；涉及水利业务数据、工程安全与关键基础设施时须落实授权和安全要求。", action: "将附件清单作为项目线索库，核验场景业主、建设进度和后续采购/合作公告，再准备水利数据、模型验证和运行维护能力说明。" },
@@ -325,6 +346,16 @@ const tailoredBriefs: Record<string, Pick<PolicyWithBrief, "summary" | "business
 
 const policyIds: Record<string, string> = {
   "北京市科学技术委员会、中关村科技园区管理委员会关于2026年度北京市科学技术奖励提名工作的通知": "bj-science-award-nomination-2026",
+  "国家发展改革委、国家数据局关于开展数据赋能服务业扩能提质行动的通知": "nat-data-service-upgrade-2026",
+  "工业和信息化部等九部门关于印发《国家人形机器人产业标准体系建设指南（2026版）》的通知": "nat-humanoid-robot-standards-2026",
+  "北京市经济和信息化局关于发布2026年第四批人工智能高质量数据集需求清单公开征集建设单位的通知": "bj-ai-hqdatasets-batch4-2026",
+  "北京市政务服务和数据管理局关于组织开展2026北京市智慧城市场景创新需求清单（第七批）揭榜工作的通知": "bj-smart-city-scenes-batch7-2026",
+  "平谷区支持信息软件服务业科技创新发展资金第二批项目申报通知": "dist-pinggu-software-rd-fund-batch2-2026",
+  "丰台区支持人工智能OPC创新发展若干措施（2026—2028年）": "dist-fengtai-ai-opc-measures-2026-2028",
+  "上海市关于加快人工智能驱动创新创业生态建设的实施意见": "reg-shanghai-opc-ecosystem-2026",
+  "上海市关于加快人工智能驱动创新创业生态建设的若干措施": "reg-shanghai-opc-measures-2026",
+  "苏州市人工智能产业发展和应用促进条例": "reg-suzhou-ai-promotion-ordinance-2026",
+  "南京市人工智能产业发展和创新应用促进条例": "reg-nanjing-ai-promotion-ordinance-2026",
   "新一代人工智能国家科技重大专项2027年度第一批公开项目申报指南": "nat-ai-major-special-2027-batch1",
   "工业和信息化部关于批准人工智能、算力网络等行业标准的公告（2026年第33号）": "nat-ai-compute-network-standards-2026-33",
   "水利部办公厅、国家数据局综合司关于发布数字孪生水利体系建设应用场景清单的通知": "nat-digital-twin-water-scenes-2026",
@@ -471,6 +502,16 @@ const themeScenarios: Record<string, string> = {
 };
 
 const tailoredAnalysis: Record<string, Partial<PolicyAnalysis>> = {
+  "nat-data-service-upgrade-2026": { opportunityLevel: "高", validity: "现行有效", judgement: "国家把数据要素、AI和算力基础设施嵌入服务业升级任务，释放跨行业数字化、数据流通与可信空间的需求信号，但并未建立当期企业补贴入口。", customerTypes: ["服务业数字化客户", "AI和数据服务商", "可信数据空间运营方", "算力与云网集成商"], scenarios: ["生产性服务业数据产品", "医疗/文旅/金融数智化", "数据空间与算力调度"], relatedPolicies: [{ type: "同主题", policyId: "nat-digital-economy-15th-action-2026" }] },
+  "nat-humanoid-robot-standards-2026": { opportunityLevel: "高", validity: "标准建设指南", judgement: "国家标准体系将人形机器人从本体扩展到类脑与智算、应用和安全伦理，标准能力会影响产品研发、场景验收和系统集成交付。", customerTypes: ["机器人本体及部件企业", "模型算法与仿真测试团队", "智能制造客户", "安全检测和系统集成商"], scenarios: ["人形机器人标准符合性", "实训与场景验证", "数据、模型与人机安全"], relatedPolicies: [] },
+  "bj-ai-hqdatasets-batch4-2026": { opportunityLevel: "高", validity: "申报至2027-01-31", judgement: "北京数据集需求清单采用供需匹配和建设后验收交易逻辑，机会重点在需求单位明确的行业数据资源、数据工程能力与合规交付，而不是即时报销型补贴。", customerTypes: ["在京数据集建设企业", "新型研发机构", "行业链主和需求方", "模型/数据治理/质量评测服务商"], scenarios: ["高质量数据集建设", "大模型与智能体训练验证", "数据授权和交易运营"], relatedPolicies: [{ type: "上位依据", policyId: "bj-high-quality-data-action-2026-2028" }] },
+  "bj-smart-city-scenes-batch7-2026": { opportunityLevel: "高", validity: "申报至2027-01-15 17:00", judgement: "本批13个场景覆盖政务审核、劳动仲裁、AR+AI安全生产和建筑监管等，强调供需揭榜与联合攻关，不代表财政支持或采购订单。", customerTypes: ["AI/智能体厂商", "视联网和安全生产服务商", "政务与城市治理集成商", "云网及智能运维团队"], scenarios: ["城市治理AI应用", "政务服务与智能审核", "安全生产及建筑质量监管"], relatedPolicies: [{ type: "同主题", policyId: "nat-ai-city-governance-action-2026" }] },
+  "dist-pinggu-software-rd-fund-batch2-2026": { opportunityLevel: "高", validity: "申报至2027-01-12", judgement: "平谷第二批政策以企业上一年度研发费用分档比例支持，适合有真实研发投入、平谷属地与统计登记齐全的软件和信息服务企业；高比例分档不是自动获得额度。", customerTypes: ["平谷软件与信息服务企业", "AI研发企业", "数据/云网与系统集成服务商", "具备研发投入的科技公司"], scenarios: ["软件与AI研发费用兑现", "信息服务业研发投入", "本地化企业增长"], relatedPolicies: [] },
+  "dist-fengtai-ai-opc-measures-2026-2028": { opportunityLevel: "高", validity: "现行有效·等待配套申报", judgement: "丰台OPC政策形成社区培育、词元/算力消费、公共数据试验和订单转化组合；券按社区口径与入驻OPC实际用量联动，暂未公开统一申报入口。", customerTypes: ["丰台OPC与创业团队", "OPC社区运营方", "模型和算力服务商", "公共数据与行业场景客户"], scenarios: ["社区Token/算力券", "公共数据创新试验", "OPC订单与成果转化"], relatedPolicies: [{ type: "上位依据", policyId: "bj-ai-opc" }] },
+  "reg-shanghai-opc-ecosystem-2026": { opportunityLevel: "高", validity: "现行有效", judgement: "上海实施意见建立OPC社区、数智云端平台、场景和人才生态，鼓励区级启动资金/研发支持与市区词元补贴，具体额度需要继续看配套细则。", customerTypes: ["上海OPC创业主体", "社区运营和孵化平台", "AI模型/工具服务商", "垂直行业场景业主"], scenarios: ["OPC社区建设", "首场景与首订单", "模型工具和合规服务"], relatedPolicies: [{ type: "配套细则", policyId: "reg-shanghai-opc-measures-2026" }] },
+  "reg-shanghai-opc-measures-2026": { opportunityLevel: "高", validity: "平台及社区落地中", judgement: "上海已把社区奖励、OPC词元额度及创业支持写入配套措施，但需要经过社区/平台资格和实际调用规则，不能推断为无条件普惠现金补贴。", customerTypes: ["上海OPC", "入选OPC社区", "模型与智能体服务商", "社区及创业服务机构"], scenarios: ["每家社区最高500万元词元额度", "OPC每月最高5000元且累计最高5万元", "社区建设和创业服务"], relatedPolicies: [{ type: "上位依据", policyId: "reg-shanghai-opc-ecosystem-2026" }] },
+  "reg-suzhou-ai-promotion-ordinance-2026": { opportunityLevel: "高", validity: "现行有效", judgement: "苏州条例为AI、数据、算力、工业和城市治理场景提供地方立法框架，更多是长周期机会和规范要求，需等区级项目与资金细则转化为实际入口。", customerTypes: ["苏州制造和能源客户", "AI与具身智能企业", "数据/算力平台", "云网及泛行业运维集成商"], scenarios: ["工业AI和智能工厂", "行业高质量数据集", "建筑、交通与能源运维"], relatedPolicies: [] },
+  "reg-nanjing-ai-promotion-ordinance-2026": { opportunityLevel: "高", validity: "现行有效", judgement: "南京条例把大模型、具身智能、可信数据空间、OPC和场景开放纳入全市制度框架，显示产业发展、应用与安全治理一体推进，具体补贴另等配套。", customerTypes: ["南京AI与软件企业", "具身智能团队", "制造/政务/能源场景客户", "数据和安全服务商"], scenarios: ["行业模型及智能体", "可信数据空间/高质量数据集", "OPC和城市场景"], relatedPolicies: [] },
   "bj-science-award-nomination-2026": { opportunityLevel: "中", validity: "申报至2026-12-31", judgement: "北京科技奖励是成果评价和荣誉激励机制，适用于符合奖励办法的科技成果；它不是面向一般经营支出的普惠补贴。", customerTypes: ["科研机构与高校", "AI和数据科技企业", "具备成果应用证明的创新团队", "成果完成与应用单位"], scenarios: ["AI/数据/算力科技成果提名", "成果产业化与应用证明", "联合创新及客户标杆整理"], relatedPolicies: [] },
   "nat-ai-major-special-2027-batch1": {
     opportunityLevel: "高",
@@ -1066,7 +1107,11 @@ function addBrief(policyBase: PolicyBase): PolicyWithBrief {
   return { ...policy, ...fallback, ...tailoredBriefs[policy.title], ...addAnalysis(policy) };
 }
 
-export const policyGroups: PolicyGroup[] = policyGroupsBase.map((group) => ({ ...group, policies: group.policies.map(addBrief) }));
+export const policyGroups: PolicyGroup[] = policyGroupsBase.map((group) => ({
+  ...group,
+  title: group.title.replace(/（\d+ 项）/, `（${group.policies.length} 项）`),
+  policies: group.policies.map(addBrief),
+}));
 
 export const allPolicies = policyGroups.flatMap((group) => group.policies);
 
@@ -1093,19 +1138,26 @@ export const weeklyChanges: WeeklyChange[] = [
 ]; 
 
 weeklyChanges.splice(0, weeklyChanges.length,
-  { title: "北京市可信数据空间创新发展试点推荐节点截止", changeType: "截止", date: "2026-12-07", detail: "北京市级通知明确线上申报截止12月4日，区级/行业推荐节点截止12月7日；两节点均已过，试点遴选不是直接财政补贴。", href: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202611/t20261124_4956259.html", status: "已截止" },
-  { title: "工业和信息化部关于批准人工智能、算力网络等行业标准的公告（2026年第33号）", changeType: "新增", date: "2026-12-07", detail: "工信部批准213项行业标准，包含大模型应用成熟度、多模态能力、模型管理平台和算力调度等相关标准；具体标准按附件实施日期执行，多项自2027年4月1日起实施。", href: "https://wap.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_7e0c0c8d2fd34cfda3f52bbccc4766eb.html", status: "持续适用" },
-  { title: "北京市促进“人工智能+视听”产业高质量发展行动方案（2025—2029年）重新印发", changeType: "修订", date: "2026-12-07", detail: "北京重新印发2025—2029年行动方案，明确废止京广发〔2025〕198号旧方案；高质量视听数据集、AIGC平台、场景应用和版权治理继续推进。该方案未单列统一补贴额度或本轮入口。", href: "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202612/t20261207_4973469.html", status: "持续适用" },
-  { title: "数字孪生水利体系建设应用场景清单", changeType: "新增", date: "2026-12-08", detail: "国家发布前期征集形成的场景清单，要求既有入选单位推进实施；不是新一轮普遍申报，也没有新增补贴承诺。", href: "https://www.nda.gov.cn/sjj/zwgk/tzgg/1208/20261208121430467497601_mobile.html", status: "持续适用" },
-  { title: "国家数据局关于数据规则赋能人工智能意见稿征求意见情况的通告", changeType: "修订", date: "2026-12-08", detail: "官方通告称征求意见期（11月26日至12月6日）收到564条意见，将研究并在修改完善时充分考虑；意见稿仍未生效，不能作为现行义务。", href: "https://www.nda.gov.cn/sjj/zwgk/tzgg/1208/20261208201010852487976_mobile.html", status: "滚动核验" },
-  { title: "中央经济工作会议关于深入推进人工智能+及完善AI治理的部署", changeType: "新增", date: "2026-12-10", detail: "会议提出深入推进“人工智能+”，同时要求监测人工智能就业影响、健全治理与风险防范并确保网络和数据安全；属于政策方向，不是专项申报或补贴依据。", href: "https://www.cac.gov.cn/2026-12/10/c_1798662496382709.htm", status: "持续适用" },
-  { title: "工信部工业互联网平台培育培优通知", changeType: "新增", date: "2026-12-10", detail: "面向专业型、行业型、协作型工业互联网平台开展分级培育；各地工信主管部门原则上于2027年3月31日前完成基础级和成长级认定。地方具体申报方式待通知，非直接补贴。", href: "https://www.miit.gov.cn/jgsj/xxjsfzs/wjfb/art/2026/art_26536347297040189633bd2b54a2c6bd.html", status: "滚动核验" },
-  { title: "北京市“人工智能+视听”产业高质量发展行动方案旧版", changeType: "移出", date: "2026-12-07", detail: "新通知明确废止京广发〔2025〕198号旧版行动方案，因此旧版不再作为现行政策展示；2026年重点项目管理办法及已发布申报指南不在此次废止范围。", href: "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202612/t20261207_4973469.html", status: "移出" },
-  { title: "北京绿色低碳先进技术和应用场景征集", changeType: "新增", date: "2026-12-11", detail: "市发展改革委征集数字基础设施节能、能碳平台、绿色供应链数字化、低碳智能运维等技术和场景；材料截至12月20日18:00，属于技术/场景征集而非本通知直接补贴。", href: "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261211_4984709.htm", status: "滚动核验" },
-  { title: "2026年度“新一代信息通信技术创新”专项人工智能部分方向拟立项课题公示", changeType: "修订", date: "2026-12-10", detail: "市科委更新人工智能部分方向拟立项公示，公示期至12月16日；属于立项候选结果，不是新增申报。附件为Word格式，需人工核对拟立项单位和课题后再作项目判断。", href: "https://kw.beijing.gov.cn/zwgk/tzgg/202612/t20261210_4982441.html", status: "滚动核验" },
+  { title: "北京市第四批人工智能高质量数据集需求清单公开征集建设单位", changeType: "新增", date: "2026-12-21", detail: "面向在京独立法人企业和新型研发机构征集建设单位，申报截止2027年1月31日；同一单位牵头或参与总数不超过5个，建设周期原则上不超过12个月。没有本通知直接补贴，验收并交易后可按未来资金政策申请相关奖励。", href: "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202612/t20261221_5007289.html", status: "滚动核验" },
+  { title: "丰台区支持人工智能OPC创新发展若干措施（2026—2028年）", changeType: "新增", date: "2026-12-25", detail: "丰台将社区建设、词元/模型券、算力券、公共数据试验、订单对接和成果转化纳入OPC支持；词元/算力券按实际使用量最高支持50%，单社区每年最高200万元。该额度是社区年度上限，尚未核验到当期申报入口。", href: "https://www.bjft.gov.cn/ftq/xxfb/ftzcwj/ftbmwj/202612/t20261224_234037.shtml", status: "持续适用" },
+  { title: "平谷区支持信息软件服务业科技创新发展资金第二批项目申报", changeType: "新增", date: "2026-12-23", detail: "第二批支持上一年度研发费用分档比例，单企年度兑现总额不超过10亿元；平谷注册并完成统计登记的企业可于2026年12月24日至2027年1月12日通过北京市政策兑现专区申报。", href: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261223_5012917.html", status: "滚动核验" },
+  { title: "平谷区信息软件服务业第一批项目申报截止", changeType: "截止", date: "2026-12-27", detail: "首批申报窗口为2026年12月8日至27日，现已截止；第二批另有独立指南与窗口，不能用第一批材料/规则替代第二批要求。", href: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261208_4975598.html", status: "已截止" },
+  { title: "北京市智慧城市场景创新需求清单（第七批）揭榜", changeType: "新增", date: "2026-12-25", detail: "本批发布13个场景，主体须依法设立、信用良好、财务制度健全，可联合申报，攻关周期不超过1年；通过数智北京创新中心门户申报，截止2027年1月15日17:00。通知未承诺补贴或采购。", href: "https://zwfwj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261224_5015404.html", status: "滚动核验" },
 );
 
+export const nationalWeeklyChanges: WeeklyChange[] = [
+  { title: "国家发展改革委、国家数据局关于开展数据赋能服务业扩能提质行动的通知", changeType: "新增", date: "2026-12-23", detail: "官方页面于12月23日公开发布发改数据〔2026〕1801号（文件落款12月9日），围绕服务业数据安全、可信数据空间、数据流通、数智服务和全国算力监测调度部署行动；不构成企业当期补贴申报。", href: "https://www.ndrc.gov.cn/xwdt/tzgg/202612/t20261223_1410784.html", status: "持续适用" },
+  { title: "国家新一代人工智能重大专项2027年度第一批公开项目（北京申报）截止", changeType: "截止", date: "2026-12-27", detail: "北京组织申报通知规定国家系统受理截至12月27日12:00，本批窗口已关闭；这是竞争性科技计划项目，不是普惠补贴，已提交单位应留存系统回执并等待后续审核。", href: "https://kw.beijing.gov.cn/zwgk/zcwj/202612/t20261204_4967527.html", status: "已截止" },
+  { title: "工业和信息化部等九部门关于印发《国家人形机器人产业标准体系建设指南（2026版）》的通知", changeType: "新增", date: "2026-12-18", detail: "工信部等九部门发布标准体系建设指南，覆盖人形机器人基础、类脑与智算、整机系统、应用及安全伦理，到2028年完成至少100项关键标准；属于产业标准方向，不是资金申报。", href: "https://wap.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_07ac797da30e4e739883264e1f5e65be.html", status: "持续适用" },
+];
+
 export const priorityRegionWeeklyChanges: WeeklyChange[] = [
+  { title: "上海市OPC创新创业生态实施意见及配套措施发布", changeType: "新增", date: "2026-12-23", detail: "上海发布OPC社区、平台、首场景和词元支持安排；配套措施写明社区奖励最高500万元、每家OPC词元补贴累计最高5万元及每月最高5000元，但额度依托社区和平台发放、仅适用于上海。", href: "https://www.shanghai.gov.cn/nw12344/20261223/57b7e1f7214842e1b39cb06ede790937.html", status: "持续适用" },
+  { title: "广州市人工智能发展促进条例政府门户公布", changeType: "修订", date: "2026-12-23", detail: "广州政府门户刊载条例正式文本，条例将于2027年1月1日起施行；算力券、词元券专项政策仍待后续正式通知，目前没有已核验的申报金额与入口。", href: "https://www.gz.gov.cn/szgzkfgx/zdgz/content/post_11167771.html", status: "滚动核验" },
+  { title: "苏州市人工智能产业发展和应用促进条例全文公开核验", changeType: "修订", date: "2026-12-25", detail: "苏州政府门户于12月25日刊载条例文本；条例实际已自2026年12月1日起施行。本周是官方文本回读和归档，不是新生效或补贴窗口。", href: "https://www.suzhou.gov.cn/szsrmzf/gbdfxfg/202612/22dbc0bc54ab43d5b606b51972297594.shtml", status: "持续适用" },
+  { title: "南京市人工智能产业发展和创新应用促进条例公布", changeType: "新增", date: "2026-12-18", detail: "江苏人大于12月18日发布南京条例正式文本，覆盖模型、具身智能、OPC、数据与算力、场景和安全治理；无本条文本直接申报金额或统一入口。", href: "https://www.jsrd.gov.cn/qwfb/d_sjfg/202612/t20261218_1380045.shtml", status: "持续适用" },
+  { title: "江苏省人工智能产业发展促进条例草案公开征求意见", changeType: "新增", date: "2026-12-17", detail: "江苏省工信厅发布条例草案征求意见，意见截止2027年1月4日；这是立法草案，不是已生效法规或企业申报政策。", href: "https://gxt.jiangsu.gov.cn/art/2026/12/17/art_6300_11875920.html", status: "滚动核验" },
+  { title: "上海市加快人工智能+消费发展行动方案（2026—2028年）", changeType: "新增", date: "2026-12-17", detail: "上海市发布消费领域AI行动方案，导向为服务消费和智能场景拓展；当前未见该行动方案附带独立企业申报批次，具体支持以配套通知为准。", href: "https://www.shanghai.gov.cn/zhengce/detail?id=7f18d62c6c6f48dfbf329db7605291ef&key=relates", status: "持续适用" },
   { title: "关于公开征集苏州市词元（Token）券供应商的公告", changeType: "截止", date: "2026-11-23", detail: "苏州Token券供应商名录本批次申报已于11月23日17:00截止；该事项是供应商征集，不是购买方补贴申领入口，且仅适用于苏州，不适用于北京主体。", href: "https://fg.suzhou.gov.cn/szfgw/ggl/202611/300cf2107c9642b4849df1f51c64f798.shtml", status: "已截止" },
   { title: "江苏省2026年模型券申报通知", changeType: "新增", date: "2026-11-09", detail: "江苏对省内正常经营且至少拥有1款备案大模型的企业、高校、科研机构及OPC开放申报，支持实际研发投入的人员、服务器、基础模型授权、性能优化和安全能力费用；2026年总额1000万元，单主体不超过合规研发投入30%、最高100万元，11月20日截止。仅适用江苏主体。", href: "https://fzggw.jiangsu.gov.cn/art/2026/11/9/art_284_11856195.html", status: "滚动核验" },
   { title: "上海市征集“人工智能+新材料”相关工作情况", changeType: "新增", date: "2026-11-13", detail: "上海征集新材料垂类模型/智能体、AI赋能研制工艺检测的场景需求，以及数据、硬件、算力需求和已实施案例；材料于12月31日前报送，属于产业需求摸排而非补贴申报。", href: "https://www.sheitc.sh.gov.cn/gg/20261113/b707aebc334b43c7abc4845cbe1597fc.html", status: "滚动核验" },
@@ -1149,9 +1201,7 @@ export const previousWeeklyChanges: WeeklyChange[] = [
 ]; 
 
 previousWeeklyChanges.splice(0, previousWeeklyChanges.length,
-  { title: "北京市高精尖产业数据高质量发展行动计划（2026—2028年）", changeType: "新增", date: "2026-12-02", detail: "北京提出到2028年建设200个高质量数据集、服务100个行业模型/智能体应用并培育数据赋能场景；目标是产业发展方向，统一申报与资金以配套通知为准。", href: "https://jxj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261202_4962184.html", status: "持续适用" },
-  { title: "北京市2026年度科技奖励提名启动", changeType: "新增", date: "2026-12-02", detail: "北京市科技奖励提名系统12月2日开放，项目提名截至12月31日17:30；属于科技奖励提名，非普惠补贴，奖励条件和材料按正式辦法及系统要求核对。", href: "https://kw.beijing.gov.cn/zwgk/zwgksbrl/202612/t20261202_4962607.html", status: "滚动核验" },
-  { title: "住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见", changeType: "新增", date: "2026-12-04", detail: "国家部署AI、高质量数据集、城市信息模型及交通、物业、应急等治理场景，并强调安全韧性；属于场景与治理方向，不是企业补贴或已发布采购清单。", href: "https://www.cac.gov.cn/2026-12/04/c_1798143423712626.htm", status: "持续适用" },
-  { title: "工业和信息化部办公厅关于规范互联网数据中心业务计费管理工作的通知", changeType: "新增", date: "2026-12-04", detail: "工信部要求IDC相关服务计费透明可查，对智能体复合服务、Token计量、用量告警和账单管理提出规范要求；云、IDC、算力和模型服务商应核查合同与计费系统。", href: "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_251a00b61a8e40b89aca16012e059fed.html", status: "持续适用" },
-  { title: "北京转发新一代人工智能国家科技重大专项2027年度第一批指南", changeType: "新增", date: "2026-12-04", detail: "北京发布本地组织申报安排，按科技部指南通过国家系统申报，截止12月27日12:00；竞争性项目，具体方向和经费以国家原指南及附件为准。", href: "https://kw.beijing.gov.cn/zwgk/zcwj/202612/t20261204_4967527.html", status: "滚动核验" },
+  { title: "北京市工业领域数据安全典型案例征集截止", changeType: "截止", date: "2026-12-15", detail: "推荐单位报送时间为12月15日前，现已截止；该项为案例遴选，不是财政补贴，后续关注案例公示或下一轮征集。", href: "https://jxj.beijing.gov.cn/zwgk/2024zcwj/202611/t20261113_4945499.html", status: "已截止" },
+  { title: "北京市绿色低碳先进技术和应用场景征集截止", changeType: "截止", date: "2026-12-20", detail: "市发展改革委通知规定材料于12月20日18:00前报送，现已超过截止时间；该事项是技术/场景征集，不是直接补贴，保留在周报作状态提醒。", href: "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261211_4984709.htm", status: "已截止" },
+  { title: "经开区关于推动人工智能终端产业高质量发展的若干措施", changeType: "新增", date: "2026-12-14", detail: "经开区提出支持端侧异构计算、多模态感知、端云协同推理、共用工厂及垂直场景应用，面向亦庄新城依法经营的主体；该措施本身不是已开放的申报窗口，项目支持需等配套安排。", href: "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261221_5006807.html", status: "持续适用" },
 );

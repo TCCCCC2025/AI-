@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { priorityRegionWeeklyChanges, previousWeeklyChanges, siteCutoff, weeklyChanges, weeklyPeriods } from "../app/policy-data.ts";
+import { nationalWeeklyChanges, priorityRegionWeeklyChanges, previousWeeklyChanges, siteCutoff, weeklyChanges, weeklyPeriods } from "../app/policy-data.ts";
 import { subsidyPolicies } from "../app/subsidy-data.ts";
 
 export const WEEKLY_SHARE_PATH = path.resolve("public/weekly-share.txt");
@@ -72,9 +72,13 @@ function formatApplicationWindow(policy) {
   return policy.title + "：" + policy.applicationWindow + "；支持方向：" + directions + "；支持/金额：" + amount + "；适用对象：" + (beneficiaries || "待核") + "。";
 }
 
-function formatCurrentWindows(policies) {
+function formatCurrentWindows(policies, cutoffDate) {
   const current = policies
-    .filter((policy) => policy.status === "current" && ["北京市级", "北京经开区"].includes(policy.region))
+    .filter((policy) => policy.status === "current" && (policy.region === "北京市级" || policy.region === "北京经开区" || policy.region.endsWith("区")))
+    .filter((policy) => {
+      const end = lastDate(policy.applicationWindow);
+      return !end || end >= cutoffDate || /常态化申领|持续开放|额度发完即止/.test(policy.applicationWindow);
+    })
     .sort((a, b) => deadlineSortValue(a) - deadlineSortValue(b));
 
   if (!current.length) return "本周暂无已核验的有效申报窗口";
@@ -117,33 +121,60 @@ function formatStatusReminders(policies, cutoffDate) {
   ].join("\n\n");
 }
 
-function formatRegionalObservations(regional, periods) {
-  const [start, end] = periods.current.split("—");
-  const current = regional.filter((change) => change.date >= start && change.date <= end);
-  if (!current.length) return "";
+function changesInPeriod(changes, period) {
+  const [start, end] = period.split("—");
+  return changes.filter((change) => change.date >= start && change.date <= end);
+}
+
+function renderChanges(changes, locationLabel = "") {
+  return changes.map((change) => [
+    change.changeType + " " + change.title + "：" + change.detail + locationLabel,
+    plainUrlBlock("政策原文", change.href ?? "待核"),
+  ].join("\n")).join("\n\n");
+}
+
+function formatNationalObservations(national, periods) {
+  const current = changesInPeriod(national, periods.current);
+  const previous = changesInPeriod(national, periods.previous);
+  if (!current.length && !previous.length) return "";
   return [
-    "外省市政策观察：",
-    current.map((change) => [
-      change.title + "：" + change.detail + (change.detail.includes("不作为北京申报依据") ? "" : "以上事项仅适用于当地项目或主体，不作为北京申报依据。"),
-      plainUrlBlock("政策原文", change.href ?? "待核"),
-    ].join("\n")).join("\n\n"),
+    "国家政策观察（本周）：",
+    current.length ? renderChanges(current) : "本周无已核验国家层面新增或修订事项。",
+    "国家政策观察（上周）：",
+    previous.length ? renderChanges(previous) : "上周无已核验国家层面新增或修订事项。",
   ].join("\n\n");
 }
 
-export function formatWeeklyShare({ cutoff = siteCutoff, periods = weeklyPeriods, weekly = weeklyChanges, previous = previousWeeklyChanges, regional = priorityRegionWeeklyChanges, subsidies = subsidyPolicies, includeRegional = true } = {}) {
+function formatRegionalObservations(regional, periods) {
+  const current = changesInPeriod(regional, periods.current);
+  const previous = changesInPeriod(regional, periods.previous);
+  if (!current.length && !previous.length) return "";
+  const localNote = "以上事项仅适用于当地项目或主体，不作为北京申报依据。";
+  return [
+    "外省市政策观察（本周）：",
+    current.length ? renderChanges(current, localNote) : "本周无已核验外省市新增或修订事项。",
+    "外省市政策观察（上周）：",
+    previous.length ? renderChanges(previous, localNote) : "上周无已核验外省市新增或修订事项。",
+  ].join("\n\n");
+}
+
+export function formatWeeklyShare({ cutoff = siteCutoff, periods = weeklyPeriods, weekly = weeklyChanges, previous = previousWeeklyChanges, national = nationalWeeklyChanges, regional = priorityRegionWeeklyChanges, subsidies = subsidyPolicies, includeRegional = true } = {}) {
   const sections = [
     "【北京 AI 政策情报周更新｜" + formatChineseDate(cutoff.date) + "】",
     weekly.length
       ? "本周（" + periods.current + "）北京范围内有新的官方核验政策变化，以下为当前仍可行动的申报窗口及近期重点变化。"
       : "本周（" + periods.current + "）未发现北京范围内经官方核验的重大新增政策，以下为当前仍可行动的申报窗口及近期重点变化。",
     "本周申报窗口：",
-    formatCurrentWindows(subsidies),
+    formatCurrentWindows(subsidies, cutoff.date),
     "政策更新：",
     formatPolicyChanges(weekly, previous, periods),
   ];
 
   const status = formatStatusReminders(subsidies, cutoff.date);
   if (status) sections.push(status);
+
+  const nationalText = formatNationalObservations(national, periods);
+  if (nationalText) sections.push(nationalText);
 
   const regionalText = includeRegional ? formatRegionalObservations(regional, periods) : "";
   if (regionalText) sections.push(regionalText);
